@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  db:
+    build:
+      context: ./database
+    container_name: deals-db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    env_file:
+      - .env
+
+volumes:
+  postgres_data:

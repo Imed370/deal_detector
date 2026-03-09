@@ -81,5 +81,6 @@ CREATE TABLE detected_deals
 	p75_price int NOT NULL,
 	sample_size int NOT NULL,
 	detected_at timestamp NOT NULL,
-	FOREIGN KEY(item_id) REFERENCES items(ebay_id)
+	FOREIGN KEY(item_id) REFERENCES items(id),
+	FOREIGN KEY(offer_id) REFERENCES offers(ebay_id)
 );

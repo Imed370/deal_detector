@@ -49,7 +49,6 @@ CREATE TABLE offers
 	description text NOT NULL,
 	price int NOT NULL,
 	shipping_cost int NOT NULL,
-	seller_name text NOT NULL,
 	item_url text NOT NULL,
 	FOREIGN KEY(item_id) REFERENCES items(id)
 );

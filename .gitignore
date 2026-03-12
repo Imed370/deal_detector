@@ -1,3 +1,4 @@
 .env
 venv
-training_data.py
+deal_detector_ner_model
+__pycache__

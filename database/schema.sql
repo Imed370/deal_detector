@@ -36,7 +36,7 @@ CREATE TABLE item_data
 );
 
 CREATE TYPE p_status AS ENUM ('pending', 'parsed', 'failed');
-CREATE TYPE o_status AS ENUM ('active', 'sold');
+CREATE TYPE o_status AS ENUM ('active', 'sold', 'ended');
 
 CREATE TABLE offers
 (
@@ -46,10 +46,11 @@ CREATE TABLE offers
 	offer_status o_status NOT NULL,
 	item_condition i_condition NOT NULL,
 	title text NOT NULL,
-	description text NOT NULL,
+	description text,
 	price int NOT NULL,
 	shipping_cost int NOT NULL,
 	item_url text NOT NULL,
+	last_seen timestamp DEFAULT NOW(),
 	FOREIGN KEY(item_id) REFERENCES items(id)
 );
 

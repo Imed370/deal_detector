@@ -3,18 +3,21 @@ import spacy
 from spacy.training import Example
 
 from training_data import training_data
+from real_data import real_data
+
+mixed_data = training_data + real_data * 5
 
 nlp = spacy.load("deal_detector_ner_model")
 
 optimizer = nlp.initialize()
 
 for i in range(20):
-    random.shuffle(training_data)
+    random.shuffle(mixed_data)
     losses = {}
     
     batch_size = 32
-    for j in range(0, len(training_data), batch_size):
-        batch = training_data[j:j+batch_size]
+    for j in range(0, len(mixed_data), batch_size):
+        batch = mixed_data[j:j+batch_size]
         examples = []
         for text, annotations in batch:
             doc = nlp.make_doc(text)

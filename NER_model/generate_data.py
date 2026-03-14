@@ -42,7 +42,7 @@ cpu_short = {
     "Ryzen 9 5900HX":"R9 5900HX"
 }
 
-ram_options=["8GB","16GB","32GB"]
+ram_options=["8GB RAM","16GB RAM","32GB RAM"]
 storage_options=["256GB SSD","512GB SSD","1TB SSD"]
 
 patterns=[
@@ -74,7 +74,7 @@ def generate_title():
             label="BRAND"
         elif part=="model":
             text=model
-            label="MODEL_NAME"
+            label="MODEL"
         elif part=="cpu":
             text=cpu
             label="PROCESSOR"
@@ -83,10 +83,10 @@ def generate_title():
             label="PROCESSOR"
         elif part=="ram":
             text=ram
-            label=None
+            label="RAM"
         elif part=="storage":
             text=storage
-            label=None
+            label="STORAGE"
 
         if tokens:
             current_pos+=1

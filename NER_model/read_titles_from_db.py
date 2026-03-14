@@ -26,7 +26,7 @@ cur.execute("SELECT * FROM OFFERS")
 with open("titles.csv", mode="w", newline="", encoding="utf-8") as file:
     writer = csv.writer(file)
     writer.writerow(["text"])
-    for _ in range(200):
+    for _ in range(1000):
         x = cur.fetchone()[5]
         writer.writerow([x])
 

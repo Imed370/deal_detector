@@ -1,7 +1,7 @@
-from fastapi import fastapi
+from fastapi import FastAPI
 
-app = FastApi()
+app = FastAPI()
 
 @app.get("/")
 def get_root():
-    return: {"message": "Api is running"}
+    return {"message": "Api is running"}

@@ -1,2 +1,97 @@
 # deal_detector
-Automated deal detector that monitors marketplace listings and analyzes prices and descriptions.
+An automatic tool for monitoring ebay offers based on user defined search profiles. Offers are judged for good deals based on natural language processing and price statistics. This project uses the official ebay API to  periodically fetch offers that match the search criteria. Users can receive notifications on good deals and check offers on a web based dashboard or on an android app.
+<br>
+<br>
+
+# Table of Contents
+- [Architecture Diagram](#architecture-and-workflow)  
+- [Getting Started](#getting-started)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Docker Containers](#commands-to-manage-the-docker-containers-open-a-command-prompt-in-the-project-root)
+  - [Python Environments](#to-work-on-one-of-the-python-environments-open-a-command-prompt-in-the-correct-folder)
+  - [Open API Configuration](#open-api-configuration-for-dashboard-and-android-app)
+- [Testing](#testing)
+  - [Unit Tests](#unit-tests)
+  - [Integration Tests](#integration-tests)
+- [Deployment](#deployment)
+- [License](#license)
+<br>
+<br>
+
+# Architecture and Workflow
+![image](images/deal_detection.png)
+<br>
+<br>
+
+# Getting Started
+This guide shows you how to set up a local copy of the project for development and testing.  
+See deployment notes on how to deploy the project on a live system. 
+
+## Prerequisites
+- docker 
+- python
+- ebay developer account
+
+## Installation
+Create a .env file in the project root with these fields:
+- POSTGRES_DB
+- POSTGRES_USER
+- POSTGRES_PASSWORD
+- POSTGRES_HOST=db
+- POSTGRES_PORT
+- DATABASE_URL=postgresql://username:password@db:5432/databasename
+- API_PORT
+<br>
+<br>
+
+### Commands to manage the docker containers (Open a command prompt in the project root)
+
+To build the containers for the first time:
+```
+docker compose up
+```
+To destroy the containers:
+```
+docker compose down
+or
+docker compose down -v 
+(this will delete the database volume)
+```
+To force a rebuild of the images before building the containers:
+```
+docker compose up --build
+```
+To start and stop the system:
+```
+docker compose start
+docker compose stop
+```
+
+### To work on one of the python environments (Open a command prompt in the correct folder)
+To create a virtual environment
+```
+python -m venv venv
+```
+To start and stop the environment
+```
+venv\Scripts\activate
+venv\Scripts\deactivate
+```
+To install dependencies (after activating)
+```
+pip install -r requirements.txt
+```
+To export requirements list from pip (after activating)
+```
+pip freeze > requirements.txt
+```
+
+### Open Api Configuration for Dashboard and Android App
+# Testing
+## Unit Tests
+## Integration Tests
+# Deployment
+# License
+
+

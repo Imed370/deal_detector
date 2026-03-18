@@ -10,46 +10,50 @@ CREATE TABLE brands
 	name text NOT NULL UNIQUE
 );
 
-CREATE TYPE i_condition AS ENUM('new', 'used', 'broken');
 CREATE TABLE items
 (
-	id serial NOT NULL,
-	item_condition i_condition NOT NULL,
-	name text NOT NULL,
-	brand_id int, 
+	id serial PRIMARY KEY,
+	name text NOT NULL UNIQUE,
+	brand_id int,
 	category_id int NOT NULL,
-	PRIMARY KEY(id, item_condition),
 	FOREIGN KEY(category_id) REFERENCES categories(id),
 	FOREIGN KEY(brand_id) REFERENCES brands(id)
 );
 
-CREATE TABLE item_data
+CREATE TYPE i_condition AS ENUM('new', 'used', 'broken');
+CREATE TABLE item_conditions
 (
+	id serial PRIMARY KEY,
 	item_id int NOT NULL,
 	item_condition i_condition NOT NULL,
+	UNIQUE (item_id, item_condition),
+	FOREIGN KEY(item_id) REFERENCES items(id) ON DELETE CASCADE
+);
+
+CREATE TABLE item_data
+(
+	item_condition_id int PRIMARY KEY,
 	avg_price int NOT NULL,
 	median_price int NOT NULL,
 	p25_price int NOT NULL,
 	p75_price int NOT NULL,
 	sample_size int NOT NULL,
-	PRIMARY KEY(item_id, item_condition),
-	FOREIGN KEY(item_id, item_condition) REFERENCES items(id, item_condition) ON DELETE CASCADE
+	FOREIGN KEY(item_condition_id) REFERENCES item_conditions(id) ON DELETE CASCADE
 );
 
 CREATE TYPE o_status AS ENUM ('pending','parsed','viable', 'not viable', 'price checked', 'ended', 'sold');
 CREATE TABLE offers
 (
 	ebay_id text PRIMARY KEY,
-	item_id int,
+	item_condition_id int NOT NULL,
 	offer_status o_status NOT NULL,
-	item_condition i_condition NOT NULL,
 	title text NOT NULL,
 	description text,
 	price int NOT NULL,
 	shipping_cost int NOT NULL,
 	item_url text NOT NULL,
 	last_seen timestamp DEFAULT NOW(),
-	FOREIGN KEY(item_id, item_condition) REFERENCES items(id, item_condition)
+	FOREIGN KEY(item_condition_id) REFERENCES items_conditions(id)
 );
 
 CREATE TABLE search_profiles

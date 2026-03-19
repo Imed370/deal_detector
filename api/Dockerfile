@@ -9,4 +9,4 @@ RUN pip install -r requirements.txt
 
 COPY . .
 
-CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${API_PORT}"]
+CMD ["sh", "-c", "uvicorn scr.main:app --host 0.0.0.0 --port ${API_PORT}"]

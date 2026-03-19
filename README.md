@@ -40,6 +40,9 @@ Create a .env file in the project root with these fields:
 - POSTGRES_PORT
 - DATABASE_URL=postgresql://username:password@db:5432/databasename
 - API_PORT
+- EBAY_DEV_ID
+- EBAY_CLIENT_SECRET
+- EBAY_APP_ID
 <br>
 <br>
 

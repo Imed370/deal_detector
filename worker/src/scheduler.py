@@ -7,8 +7,11 @@ from deal_detection import deal_detection
 from parsing_titles import parsing_titles
 from price_stats import price_stats
 from viability_check import viability_check
+from authorization import loadCredentialsFromEnvFile
 
+loadCredentialsFromEnvFile()
 # use redis to queue offers in stages and trigger jobs
+
 
 schedule.every(20).minutes.do(fetch_offers)
 schedule.every().day.at("02:00", "Europe/Amsterdam").do(update_last_seen)

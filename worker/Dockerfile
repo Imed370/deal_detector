@@ -9,4 +9,4 @@ RUN pip install -r requirements.txt
 
 COPY . .
 
-CMD ["sh", "-c", "python scheduler.py"]
+CMD ["sh", "-c", "python ./src/scheduler.py"]

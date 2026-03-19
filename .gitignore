@@ -1,4 +1,6 @@
 .env
 venv
 deal_detector_ner_model
+eBay_Oauth_log.txt
 __pycache__
+ebay-config.json

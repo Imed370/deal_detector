@@ -43,6 +43,9 @@ Create a .env file in the project root with these fields:
 - EBAY_DEV_ID
 - EBAY_CLIENT_SECRET
 - EBAY_APP_ID
+- EBAY_DEV_ID_SANDBOX
+- EBAY_CLIENT_SECRET_SANDBOX 
+- EBAY_APP_ID_SANDBOX
 <br>
 <br>
 

@@ -16,10 +16,11 @@ See the License for the specific language governing permissions and
 limitations under the License.
 """
 
-import json
+import json, os, sys
 import urllib
 import requests
 import logging
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../lib/oauthclient")))
 import model.util
 from datetime import datetime, timedelta
 from credentialutil import credentialutil

@@ -7,9 +7,9 @@ from deal_detection import deal_detection
 from parsing_titles import parsing_titles
 from price_stats import price_stats
 from viability_check import viability_check
-from authorization import loadCredentialsFromEnvFile
+from authorization import loadConfigFromEnvFile
 
-loadCredentialsFromEnvFile()
+loadConfigFromEnvFile()
 # use redis to queue offers in stages and trigger jobs
 
 

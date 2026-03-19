@@ -12,8 +12,6 @@ An automatic tool for monitoring ebay offers based on user defined search profil
   - [Python Environments](#to-work-on-one-of-the-python-environments-open-a-command-prompt-in-the-correct-folder)
   - [Open API Configuration](#open-api-configuration-for-dashboard-and-android-app)
 - [Testing](#testing)
-  - [Unit Tests](#unit-tests)
-  - [Integration Tests](#integration-tests)
 - [Deployment](#deployment)
 - [License](#license)
 <br>
@@ -89,8 +87,11 @@ pip freeze > requirements.txt
 
 ### Open Api Configuration for Dashboard and Android App
 # Testing
-## Unit Tests
-## Integration Tests
+To run unit tests, go to the folder of a python component, and activate your virtual environment, then run:
+```
+python -m unittest discover -s tests
+```
+To add a test script, go to the tests folder and create a .py file that starts with "test", eg: test_example.py
 # Deployment
 # License
 

@@ -1,6 +1,7 @@
 FROM python:3.11-slim
 
 WORKDIR /app
+ENV PYTHONPATH=/app
 
 COPY requirements.txt .
 
@@ -9,4 +10,4 @@ RUN pip install -r requirements.txt
 
 COPY . .
 
-CMD ["sh", "-c", "uvicorn scr.main:app --host 0.0.0.0 --port ${API_PORT}"]
+CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${API_PORT}"]

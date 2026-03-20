@@ -1,4 +1,4 @@
 # get all offers from queue and check if its a good offer, if so insert into deals table and trigger notification
 
-def deal_detection():
+def start_deal_detection():
     print("deal detection")

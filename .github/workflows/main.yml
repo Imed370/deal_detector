@@ -18,7 +18,7 @@ jobs:
         run: docker build -t worker:ci ./worker
 
       - name: Run worker tests
-        run: docker run --rm worker:ci python -m unittest discover -s tests
+        run: docker run -e CI=true --rm worker:ci python -m unittest discover -s tests
         
       - name: Build  api container
         run: docker build -t api:ci ./api

@@ -1,16 +1,26 @@
-#fetch active search profiles
-#make requests and insert the offers into the db
-#before running, check time and quit if between 2 and 6AM
 import requests 
 import json
 import os
+from datetime import datetime, timezone, time
 import redis
 from dotenv import load_dotenv
 from authorization import getToken
 import psycopg2
 from lib.oauthclient.model.model import environment
 
+def time_is_between(begin_hour, end_hour):
+    check_time = datetime.now(timezone.utc).time()
+    begin_time = time(begin_hour, 0)
+    end_time = time(end_hour, 0)
+    if begin_time < end_time:
+        return check_time >= begin_time and check_time <= end_time
+    else:
+        return check_time >= begin_time or check_time <= end_time
+    
+
 def fetch_offers():
+    if time_is_between(2,6):
+        return 1
     print("fetching offers...",flush=True)
 
     token = getToken(environment.PRODUCTION)
@@ -34,10 +44,10 @@ def fetch_offers():
     headers = {
         "Authorization": f"Bearer {token}",
         "Content-Type": "application/json",
-        "X-EBAY-C-MARKETPLACE-ID": {os.getenv("EBAY_MARKETPLACE_ID")}
+        "X-EBAY-C-MARKETPLACE-ID": os.getenv("EBAY_MARKETPLACE_ID")
     }
 
-    item_list = {}
+    item_list = []
     seen_ids = set()
 
     rows = cur.fetchmany(5)
@@ -72,10 +82,11 @@ def fetch_offers():
                     "ebay_id": item["itemId"],
                     "item_condition_id": {},
                     "title": item["title"],
-                    "price": int(item["price"]["value"]*100),
-                    "shipping": int(shipping_cost*100),
+                    "price": int(float(item["price"]["value"])*100),
+                    "shipping": int(float(shipping_cost)*100),
                     "search_profile": sp_name,
                     "item_url": item["itemWebUrl"],
+                    "condition":item["conditionId"],
                     "viable": False,
 
                     "attributes":{
@@ -101,9 +112,8 @@ def fetch_offers():
                     "ON CONFLICT (ebay_id) DO NOTHING",
                     (item["ebay_id"], "pending", item["title"], item["price"], item["shipping"], item["item_url"])
         )
-        
+        conn.commit()
         #r.rpush("parsing_queue", json.dumps(item))
         #push in batches?
     print("offers added to the database",flush=True)
-    
-    
+        

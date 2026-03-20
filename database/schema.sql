@@ -1,6 +1,6 @@
 CREATE TABLE categories
 (
-	id serial PRIMARY KEY,
+	id int PRIMARY KEY,
 	name text NOT NULL UNIQUE
 );
 
@@ -45,7 +45,7 @@ CREATE TYPE o_status AS ENUM ('pending','parsed','viable', 'not viable', 'price 
 CREATE TABLE offers
 (
 	ebay_id text PRIMARY KEY,
-	item_condition_id int NOT NULL,
+	item_condition_id int,
 	offer_status o_status NOT NULL,
 	title text NOT NULL,
 	description text,
@@ -53,7 +53,8 @@ CREATE TABLE offers
 	shipping_cost int NOT NULL,
 	item_url text NOT NULL,
 	last_seen timestamp DEFAULT NOW(),
-	FOREIGN KEY(item_condition_id) REFERENCES items_conditions(id)
+	created_at timestamp DEFAULT NOW(),
+	FOREIGN KEY(item_condition_id) REFERENCES item_conditions(id)
 );
 
 CREATE TABLE search_profiles
@@ -85,3 +86,17 @@ CREATE TABLE detected_deals
 	detected_at timestamp NOT NULL,
 	FOREIGN KEY(offer_id) REFERENCES offers(ebay_id) ON DELETE CASCADE
 );
+
+CREATE FUNCTION limit_search_profiles()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF (SELECT COUNT(*) FROM search_profiles) >= 5 THEN
+        RAISE EXCEPTION 'There can only be 3 search profiles';
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER limit_search_profiles_trigger
+BEFORE INSERT ON search_profiles
+FOR EACH ROW EXECUTE FUNCTION limit_search_profiles();

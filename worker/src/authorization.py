@@ -28,9 +28,11 @@ def loadConfigFromEnvFile():
     
     with open(config_path, "w") as f:
         json.dump(config, f)
+    print("config file was written",flush=True)
 
 def getToken(environment):
     global token
+    print("Token request started",flush=True)
 
     if token is None or token.token_expiry <= datetime.now(timezone.utc):
         credentialutil.load(config_path)

@@ -20,7 +20,9 @@ import base64
 
 def _generate_request_headers(credential):
 
-    b64_encoded_credential = base64.b64encode(credential.client_id + ':' + credential.client_secret)
+    s = credential.client_id + ':' + credential.client_secret
+    s_bytes = s.encode("utf-8")
+    b64_encoded_credential = base64.b64encode(s_bytes).decode("utf-8")
     headers = {
             'Content-Type': 'application/x-www-form-urlencoded',
             'Authorization': 'Basic ' + b64_encoded_credential

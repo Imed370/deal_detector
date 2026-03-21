@@ -41,7 +41,7 @@ CREATE TABLE item_data
 	FOREIGN KEY(item_condition_id) REFERENCES item_conditions(id) ON DELETE CASCADE
 );
 
-CREATE TYPE o_status AS ENUM ('pending','parsed','viable', 'not viable', 'price checked', 'ended', 'sold');
+CREATE TYPE o_status AS ENUM ('pending','parsed','viable', 'not viable', 'price checked', 'old', 'ended', 'sold');
 CREATE TABLE offers
 (
 	ebay_id text PRIMARY KEY,
@@ -52,7 +52,6 @@ CREATE TABLE offers
 	price int NOT NULL,
 	shipping_cost int NOT NULL,
 	item_url text NOT NULL,
-	last_seen timestamp DEFAULT NOW(),
 	created_at timestamp DEFAULT NOW(),
 	FOREIGN KEY(item_condition_id) REFERENCES item_conditions(id)
 );

@@ -2,7 +2,6 @@ import schedule
 import threading
 import time, os
 from fetch_offers import fetch_offers
-from update_last_seen import update_last_seen
 from update_offer_status import update_offer_status
 from deal_detection import start_deal_detection
 from parsing_titles import start_parsing_worker
@@ -16,10 +15,11 @@ def main():
     worker_thread = threading.Thread(target=start_parsing_worker, daemon=True)
     worker_thread.start()
 
+    fetch_offers()
+
     schedule.every(20).minutes.do(fetch_offers)
-    schedule.every().day.at("02:00", "Europe/Amsterdam").do(update_last_seen)
-    schedule.every().day.at("02:30", "Europe/Amsterdam").do(update_offer_status)
-    schedule.every().day.at("03:00", "Europe/Amsterdam").do(price_stats)
+    schedule.every().day.at("03:00", "Europe/Amsterdam").do(update_offer_status)
+    schedule.every().day.at("04:00", "Europe/Amsterdam").do(price_stats)
     #backup contents of database to sd card?
 
     while True:

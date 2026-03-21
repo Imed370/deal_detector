@@ -19,8 +19,8 @@ def time_is_between(begin_hour, end_hour):
     
 
 def fetch_offers():
-    #if time_is_between(2,6):
-    #    return 1
+    if time_is_between(2,6):
+        return 1
     print("fetching offers...",flush=True)
 
     token = getToken(environment.PRODUCTION)

@@ -15,8 +15,6 @@ def main():
     worker_thread = threading.Thread(target=start_parsing_worker, daemon=True)
     worker_thread.start()
 
-    fetch_offers()
-
     schedule.every(20).minutes.do(fetch_offers)
     schedule.every().day.at("03:00", "Europe/Amsterdam").do(update_offer_status)
     schedule.every().day.at("04:00", "Europe/Amsterdam").do(price_stats)

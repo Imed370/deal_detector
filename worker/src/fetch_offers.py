@@ -36,7 +36,7 @@ def fetch_offers():
     cur = conn.cursor()
     print("database connected",flush=True)
 
-    cur.execute("SELECT sp.name,st.term,sp.category_id " \
+    cur.execute("SELECT sp.name,st.term,sp.category_id,sp.condition_ids " \
                 "FROM search_profiles sp INNER JOIN search_terms st "\
                 "ON sp.id = st.search_profile_id")
     print("search profile query success",flush=True)
@@ -55,6 +55,7 @@ def fetch_offers():
         sp_name = row[0]
         term = row[1]
         category_id = row[2]
+        conditions = row[3]
 
         URL = "https://api.ebay.com/buy/browse/v1/item_summary/search"
         params = {
@@ -62,7 +63,7 @@ def fetch_offers():
             "category_ids": category_id,
             "limit": 200,
             "sort": "newlyListed",
-            "filter": "itemLocationCountry:DE,conditionIds:{3000|7000}"
+            "filter": "itemLocationCountry:DE,conditionIds:"+conditions
         }
         response = requests.get(URL, headers=headers, params=params)
         
@@ -77,7 +78,7 @@ def fetch_offers():
                     shipping_cost = shipping["shippingCost"]["value"]
                 else:
                     shipping_cost = -1
-
+                #if ebay_id in redis cache continue and restart ttl
                 listing = {
                     "ebay_id": item["itemId"],
                     "item_condition_id": {},
@@ -114,6 +115,7 @@ def fetch_offers():
         )
         conn.commit()
         #r.rpush("parsing_queue", json.dumps(item))
+        #add ebayid to item cache
         #push in batches?
     print("offers added to the database",flush=True)
         

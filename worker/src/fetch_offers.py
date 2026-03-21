@@ -89,6 +89,7 @@ def fetch_offers():
                     "search_profile": sp_name,
                     "item_url": item["itemWebUrl"],
                     "condition":item["conditionId"],
+                    "category_id":category_id,
                     "viable": False,
 
                     "attributes":{

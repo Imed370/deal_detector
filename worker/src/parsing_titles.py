@@ -3,12 +3,13 @@ import json
 import os
 import spacy
 from dotenv import load_dotenv
+import psycopg2
+from database_connection import get_connection, release_connection
 
 def start_parsing_worker():
     print("started parsing worker", flush=True)
     load_dotenv()
     nlp = spacy.load("lib/ner_model")
-
     redis_instance = redis.Redis(host=os.getenv("REDIS_HOST"), port=int(os.getenv("REDIS_PORT")), db=0)
 
     while True:
@@ -27,10 +28,45 @@ def parse_titles(job_batch, nlp):
     print("parsing batch of titles")
     titles = [item["title"] for item in job_batch]
     docs = nlp.pipe(titles, batch_size=32)
+    
+    conn = get_connection()
+    cur = conn.cursor()
+    print("database connected in parsing worker",flush=True)
 
     for item, doc in zip(job_batch, docs):
         attr = findKeyWords(doc)
         item["attributes"] = attr
+        brand = attr["brand"] if attr["brand"] != "" else None
+        model = attr["model"] if attr["model"] != "" else None
+        condition = "used" if item["condition"] == 3000 else "broken"
+
+        if model:
+            cur.execute("INSERT INTO items (name, brand, category_id) "\
+                        "VALUES (%s,%s,%s) "\
+                        "ON CONFLICT (name) "\
+                        "DO UPDATE SET brand = COALESCE(items.brand, EXCLUDED.brand)",
+                        (model, brand, item["category_id"])
+            )
+            cur.execute("INSERT INTO item_conditions (item_name, item_condition) "\
+                        "VALUES (%s,%s) "\
+                        "ON CONFLICT (item_name, item_condition) "\
+                        "DO UPDATE SET item_name = EXCLUDED.item_name "\
+                        "RETURNING id",
+                        (model,condition)
+            )
+            condition_id = cur.fetchone()[0]
+            cur.execute("INSERT INTO item_data (item_condition_id) "\
+                        "VALUES (%s) "\
+                        "ON CONFLICT (item_condition_id) DO NOTHING",
+                        (condition_id,)
+            )
+            cur.execute("UPDATE offers "\
+                        "SET item_condition_id = %s " \
+                        "WHERE ebay_id = %s ",
+                        (condition_id, item["ebay_id"])           
+            )
+    conn.commit()
+    release_connection(conn)
     return job_batch
 
 def findKeyWords(doc):

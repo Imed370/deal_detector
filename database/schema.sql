@@ -4,30 +4,23 @@ CREATE TABLE categories
 	name text NOT NULL UNIQUE
 );
 
-CREATE TABLE brands
-(
-	id serial PRIMARY KEY,
-	name text NOT NULL UNIQUE
-);
-
 CREATE TABLE items
 (
 	id serial PRIMARY KEY,
 	name text NOT NULL UNIQUE,
-	brand_id int,
+	brand text,
 	category_id int NOT NULL,
-	FOREIGN KEY(category_id) REFERENCES categories(id),
-	FOREIGN KEY(brand_id) REFERENCES brands(id) ON DELETE SET NULL
+	FOREIGN KEY(category_id) REFERENCES categories(id)
 );
 
 CREATE TYPE i_condition AS ENUM('new', 'used', 'broken');
 CREATE TABLE item_conditions
 (
 	id serial PRIMARY KEY,
-	item_id int NOT NULL,
+	item_name text NOT NULL,
 	item_condition i_condition NOT NULL,
-	UNIQUE (item_id, item_condition),
-	FOREIGN KEY(item_id) REFERENCES items(id) ON DELETE CASCADE
+	UNIQUE (item_name, item_condition),
+	FOREIGN KEY(item_name) REFERENCES items(name) ON DELETE CASCADE
 );
 
 CREATE TABLE item_data

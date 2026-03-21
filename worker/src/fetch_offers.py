@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from authorization import getToken
 import psycopg2
 from lib.oauthclient.model.model import environment
+from database_connection import get_connection, release_connection
 
 def time_is_between(begin_hour, end_hour):
     check_time = datetime.now(timezone.utc).time()
@@ -27,13 +28,7 @@ def fetch_offers():
     load_dotenv()
     redis_instance = redis.Redis(host=os.getenv("REDIS_HOST"), port=int(os.getenv("REDIS_PORT")), db=0)
 
-    conn = psycopg2.connect(
-        host=os.getenv("POSTGRES_HOST"),
-        database=os.getenv("POSTGRES_DB"),
-        user=os.getenv("POSTGRES_USER"),
-        password=os.getenv("POSTGRES_PASSWORD"),
-        port=os.getenv("POSTGRES_PORT")
-    )
+    conn = get_connection()
     cur = conn.cursor()
     print("database connected",flush=True)
 
@@ -121,6 +116,7 @@ def fetch_offers():
                     "ON CONFLICT (ebay_id) DO NOTHING",
                     (item["ebay_id"], "pending", item["title"], item["price"], item["shipping"], item["item_url"])
         )
-        conn.commit()
+    conn.commit()
+    release_connection(conn)
     print("offers added to the database",flush=True)
         

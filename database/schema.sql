@@ -41,7 +41,7 @@ CREATE TABLE item_data
 	FOREIGN KEY(item_condition_id) REFERENCES item_conditions(id) ON DELETE CASCADE
 );
 
-CREATE TYPE o_status AS ENUM ('pending','parsed','viable', 'not viable', 'price checked', 'ended', 'sold');
+CREATE TYPE o_status AS ENUM ('pending','parsed','viable', 'not viable', 'price checked', 'old', 'ended', 'sold');
 CREATE TABLE offers
 (
 	ebay_id text PRIMARY KEY,
@@ -52,7 +52,6 @@ CREATE TABLE offers
 	price int NOT NULL,
 	shipping_cost int NOT NULL,
 	item_url text NOT NULL,
-	last_seen timestamp DEFAULT NOW(),
 	created_at timestamp DEFAULT NOW(),
 	FOREIGN KEY(item_condition_id) REFERENCES item_conditions(id)
 );
@@ -62,6 +61,7 @@ CREATE TABLE search_profiles
 	id serial PRIMARY KEY,
 	name text NOT NULL,
 	category_id int NOT NULL,
+	condition_ids text NOT NULL,
 	FOREIGN KEY(category_id) REFERENCES categories(id) ON DELETE CASCADE
 );
 
@@ -100,3 +100,20 @@ $$ LANGUAGE plpgsql;
 CREATE TRIGGER limit_search_profiles_trigger
 BEFORE INSERT ON search_profiles
 FOR EACH ROW EXECUTE FUNCTION limit_search_profiles();
+
+INSERT INTO categories (id, name)
+VALUES (175672, 'Laptops');
+
+insert into search_profiles (name, category_id, condition_ids)
+values ('Laptops defekt',175672,'{3000|7000}');
+
+insert into search_terms (term, search_profile_id)
+values ('laptop defekt',1);
+insert into search_terms (term, search_profile_id)
+values ('dell defekt',1);
+insert into search_terms (term, search_profile_id)
+values ('notebook defekt',1);
+insert into search_terms (term, search_profile_id)
+values ('hp defekt',1);
+insert into search_terms (term, search_profile_id)
+values ('lenovo defekt',1);

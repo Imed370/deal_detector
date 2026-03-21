@@ -1,4 +1,3 @@
-#fetch offers from ebay, do not quit early when an offer has been seen, update last seen column
-
+#set all offers that are not viable or are not old, ended or sold and older than 14 days to old
 def update_offer_status():
     print("update offer status")

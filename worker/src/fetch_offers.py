@@ -25,6 +25,7 @@ def fetch_offers():
 
     token = getToken(environment.PRODUCTION)
     load_dotenv()
+    redis_instance = redis.Redis(host=os.getenv("REDIS_HOST"), port=os.getenv("REDIS_PORT"), db=0)
 
     conn = psycopg2.connect(
         host=os.getenv("POSTGRES_HOST"),
@@ -36,7 +37,7 @@ def fetch_offers():
     cur = conn.cursor()
     print("database connected",flush=True)
 
-    cur.execute("SELECT sp.name,st.term,sp.category_id " \
+    cur.execute("SELECT sp.name,st.term,sp.category_id,sp.condition_ids " \
                 "FROM search_profiles sp INNER JOIN search_terms st "\
                 "ON sp.id = st.search_profile_id")
     print("search profile query success",flush=True)
@@ -55,6 +56,7 @@ def fetch_offers():
         sp_name = row[0]
         term = row[1]
         category_id = row[2]
+        conditions = row[3]
 
         URL = "https://api.ebay.com/buy/browse/v1/item_summary/search"
         params = {
@@ -62,7 +64,7 @@ def fetch_offers():
             "category_ids": category_id,
             "limit": 200,
             "sort": "newlyListed",
-            "filter": "itemLocationCountry:DE,conditionIds:{3000|7000}"
+            "filter": f"itemLocationCountry:DE,conditionIds:{conditions}"
         }
         response = requests.get(URL, headers=headers, params=params)
         
@@ -70,6 +72,7 @@ def fetch_offers():
             data = response.json()
             items = data.get("itemSummaries", [])
             print("request success",flush=True)
+            batch = []
 
             for item in items:  
                 if "shippingOptions" in item and item["shippingOptions"]:
@@ -77,9 +80,13 @@ def fetch_offers():
                     shipping_cost = shipping["shippingCost"]["value"]
                 else:
                     shipping_cost = -1
-
+                ebayId = item["itemId"]
+                if redis_instance.exists(f"seen_item:{ebayId}"):
+                    continue
+                else:
+                    redis_instance.set(f"seen_item:{ebayId}", 1, ex=(7 * 24 * 3600))
                 listing = {
-                    "ebay_id": item["itemId"],
+                    "ebay_id": ebayId,
                     "item_condition_id": {},
                     "title": item["title"],
                     "price": int(float(item["price"]["value"])*100),
@@ -97,14 +104,16 @@ def fetch_offers():
                         "storage":""
                     }   
                 }
-                ebayId = listing["ebay_id"]
                 if ebayId not in seen_ids and listing["shipping"] >= 0:
                     item_list.append(listing) 
+                    batch.append(listing)
                     seen_ids.add(ebayId)   
+            redis_instance.rpush("parsing_queue", json.dumps(batch))
+            print("batch pushed to parsing queue")
         else:
             print("Error:", response.status_code, response.text, flush=True)
 
-    #r = redis.Redis(host=os.getenv("REDIS_HOST"), port=os.getenv("REDIS_PORT"), db=0)
+    
 
     for item in item_list:
         cur.execute("INSERT INTO offers (ebay_id, offer_status, title, price, shipping_cost, item_url)" \
@@ -113,7 +122,5 @@ def fetch_offers():
                     (item["ebay_id"], "pending", item["title"], item["price"], item["shipping"], item["item_url"])
         )
         conn.commit()
-        #r.rpush("parsing_queue", json.dumps(item))
-        #push in batches?
     print("offers added to the database",flush=True)
         

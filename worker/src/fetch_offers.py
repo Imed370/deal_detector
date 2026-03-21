@@ -19,8 +19,8 @@ def time_is_between(begin_hour, end_hour):
     
 
 def fetch_offers():
-    if time_is_between(2,6):
-        return 1
+    #if time_is_between(2,6):
+    #    return 1
     print("fetching offers...",flush=True)
 
     token = getToken(environment.PRODUCTION)
@@ -80,13 +80,13 @@ def fetch_offers():
                     shipping_cost = shipping["shippingCost"]["value"]
                 else:
                     shipping_cost = -1
-
-                if redis_instance.exists(f"seen_item:{item["itemId"]}"):
+                ebayId = item["itemId"]
+                if redis_instance.exists(f"seen_item:{ebayId}"):
                     continue
                 else:
-                    redis_instance.set(f"seen_item:{item["itemId"]}", 1, ex=(7 * 24 * 3600))
+                    redis_instance.set(f"seen_item:{ebayId}", 1, ex=(7 * 24 * 3600))
                 listing = {
-                    "ebay_id": item["itemId"],
+                    "ebay_id": ebayId,
                     "item_condition_id": {},
                     "title": item["title"],
                     "price": int(float(item["price"]["value"])*100),
@@ -104,7 +104,6 @@ def fetch_offers():
                         "storage":""
                     }   
                 }
-                ebayId = listing["ebay_id"]
                 if ebayId not in seen_ids and listing["shipping"] >= 0:
                     item_list.append(listing) 
                     batch.append(listing)

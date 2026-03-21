@@ -17,7 +17,7 @@ CREATE TABLE items
 	brand_id int,
 	category_id int NOT NULL,
 	FOREIGN KEY(category_id) REFERENCES categories(id),
-	FOREIGN KEY(brand_id) REFERENCES brands(id)
+	FOREIGN KEY(brand_id) REFERENCES brands(id) ON DELETE SET NULL
 );
 
 CREATE TYPE i_condition AS ENUM('new', 'used', 'broken');
@@ -53,7 +53,7 @@ CREATE TABLE offers
 	shipping_cost int NOT NULL,
 	item_url text NOT NULL,
 	created_at timestamp DEFAULT NOW(),
-	FOREIGN KEY(item_condition_id) REFERENCES item_conditions(id)
+	FOREIGN KEY(item_condition_id) REFERENCES item_conditions(id) ON DELETE SET NULL
 );
 
 CREATE TABLE search_profiles

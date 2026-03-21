@@ -47,6 +47,8 @@ Create a .env file in the project root with these fields:
 - EBAY_CLIENT_SECRET_SANDBOX 
 - EBAY_APP_ID_SANDBOX
 - EBAY_MARKETPLACE_ID
+- REDIS_HOST=redis
+- REDIS_PORT
 <br>
 <br>
 

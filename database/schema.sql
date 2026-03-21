@@ -4,40 +4,33 @@ CREATE TABLE categories
 	name text NOT NULL UNIQUE
 );
 
-CREATE TABLE brands
-(
-	id serial PRIMARY KEY,
-	name text NOT NULL UNIQUE
-);
-
 CREATE TABLE items
 (
 	id serial PRIMARY KEY,
 	name text NOT NULL UNIQUE,
-	brand_id int,
+	brand text,
 	category_id int NOT NULL,
-	FOREIGN KEY(category_id) REFERENCES categories(id),
-	FOREIGN KEY(brand_id) REFERENCES brands(id)
+	FOREIGN KEY(category_id) REFERENCES categories(id)
 );
 
 CREATE TYPE i_condition AS ENUM('new', 'used', 'broken');
 CREATE TABLE item_conditions
 (
 	id serial PRIMARY KEY,
-	item_id int NOT NULL,
+	item_name text NOT NULL,
 	item_condition i_condition NOT NULL,
-	UNIQUE (item_id, item_condition),
-	FOREIGN KEY(item_id) REFERENCES items(id) ON DELETE CASCADE
+	UNIQUE (item_name, item_condition),
+	FOREIGN KEY(item_name) REFERENCES items(name) ON DELETE CASCADE
 );
 
 CREATE TABLE item_data
 (
 	item_condition_id int PRIMARY KEY,
-	avg_price int NOT NULL,
-	median_price int NOT NULL,
-	p25_price int NOT NULL,
-	p75_price int NOT NULL,
-	sample_size int NOT NULL,
+	avg_price int,
+	median_price int,
+	p25_price int,
+	p75_price int,
+	sample_size int,
 	FOREIGN KEY(item_condition_id) REFERENCES item_conditions(id) ON DELETE CASCADE
 );
 
@@ -53,7 +46,7 @@ CREATE TABLE offers
 	shipping_cost int NOT NULL,
 	item_url text NOT NULL,
 	created_at timestamp DEFAULT NOW(),
-	FOREIGN KEY(item_condition_id) REFERENCES item_conditions(id)
+	FOREIGN KEY(item_condition_id) REFERENCES item_conditions(id) ON DELETE SET NULL
 );
 
 CREATE TABLE search_profiles

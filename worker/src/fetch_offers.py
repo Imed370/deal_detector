@@ -25,7 +25,7 @@ def fetch_offers():
 
     token = getToken(environment.PRODUCTION)
     load_dotenv()
-    redis_instance = redis.Redis(host=os.getenv("REDIS_HOST"), port=os.getenv("REDIS_PORT"), db=0)
+    redis_instance = redis.Redis(host=os.getenv("REDIS_HOST"), port=int(os.getenv("REDIS_PORT")), db=0)
 
     conn = psycopg2.connect(
         host=os.getenv("POSTGRES_HOST"),

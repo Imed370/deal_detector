@@ -26,11 +26,11 @@ CREATE TABLE item_conditions
 CREATE TABLE item_data
 (
 	item_condition_id int PRIMARY KEY,
-	avg_price int NOT NULL,
-	median_price int NOT NULL,
-	p25_price int NOT NULL,
-	p75_price int NOT NULL,
-	sample_size int NOT NULL,
+	avg_price int,
+	median_price int,
+	p25_price int,
+	p75_price int,
+	sample_size int,
 	FOREIGN KEY(item_condition_id) REFERENCES item_conditions(id) ON DELETE CASCADE
 );
 

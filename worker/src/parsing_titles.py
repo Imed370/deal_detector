@@ -18,10 +18,11 @@ def start_parsing_worker():
         if job_data:
             _, job_json = job_data
             job_batch = json.loads(job_json)
+            print("removed batch from parsing queue")
 
             job_batch_to_insert = parse_titles(job_batch, nlp)
-            redis_instance.rpush("validity_queue", json.dumps(job_batch_to_insert))
-            print("pushed batch to validity queue")
+            redis_instance.rpush("viability_queue", json.dumps(job_batch_to_insert))
+            print("pushed batch to viability queue")
 
 
 def parse_titles(job_batch, nlp):

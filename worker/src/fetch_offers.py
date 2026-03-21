@@ -105,7 +105,7 @@ def fetch_offers():
                     batch.append(listing)
                     seen_ids.add(ebayId)   
             redis_instance.rpush("parsing_queue", json.dumps(batch))
-            print("batch pushed to parsing queue")
+            print("batch pushed to parsing queue",flush=True)
         else:
             print("Error:", response.status_code, response.text, flush=True)
 

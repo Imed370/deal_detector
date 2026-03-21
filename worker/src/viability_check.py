@@ -16,11 +16,12 @@ def start_viability_worker():
         if job_data:
             _, job_json = job_data
             job_batch = json.loads(job_json)
-            print("removed batch from viability queue")
+            print("removed batch from viability queue",flush=True)
 
             job_batch_to_insert = check_viability(job_batch)
             #redis_instance.rpush("deal_queue", json.dumps(job_batch_to_insert))
             #print("pushed batch to deal queue")
 
 def check_viability(job_batch):
-    print("viability check triggered")
+    print("viability check triggered",flush=True)
+    #move database inserts from parsing worker here, so non viable items dont get inserted

@@ -18,15 +18,15 @@ def start_parsing_worker():
         if job_data:
             _, job_json = job_data
             job_batch = json.loads(job_json)
-            print("removed batch from parsing queue")
+            print("removed batch from parsing queue",flush=True)
 
             job_batch_to_insert = parse_titles(job_batch, nlp)
             redis_instance.rpush("viability_queue", json.dumps(job_batch_to_insert))
-            print("pushed batch to viability queue")
+            print("pushed batch to viability queue",flush=True)
 
 
 def parse_titles(job_batch, nlp):
-    print("parsing batch of titles")
+    print("parsing batch of titles",flush=True)
     titles = [item["title"] for item in job_batch]
     docs = nlp.pipe(titles, batch_size=32)
     

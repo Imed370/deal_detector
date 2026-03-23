@@ -30,6 +30,7 @@ See deployment notes on how to deploy the project on a live system.
 - docker 
 - python
 - ebay developer account
+- npm
 
 ## Installation
 Create a .env file in the project root with these fields:
@@ -93,9 +94,15 @@ To export requirements list from pip (after activating)
 ```
 pip freeze > requirements.txt
 ```
-
+### React Setup
+Go to dashboard folder and run:
+```
+npm install 
+npm run dev
+```
 ### Open Api Configuration for Dashboard and Android App
 # Testing
+## Unit tests for python containers
 To run unit tests, go to the folder of a python component, and activate your virtual environment, then run:
 ```
 python -m unittest discover -s tests

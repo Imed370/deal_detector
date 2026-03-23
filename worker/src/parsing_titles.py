@@ -39,7 +39,7 @@ def parse_titles(job_batch, nlp):
         item["attributes"] = attr
         brand = attr["brand"] if attr["brand"] != "" else None
         model = attr["model"] if attr["model"] != "" else None
-        condition = "used" if item["condition"] == 3000 else "broken"
+        condition = "used" if item["condition"] == "3000" else "broken"
 
         if model:
             cur.execute("INSERT INTO items (name, brand, category_id) "\

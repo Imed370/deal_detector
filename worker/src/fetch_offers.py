@@ -1,23 +1,14 @@
 import requests 
 import json
-import os
-from datetime import datetime, timezone, time
+import os, time
 import redis
 from dotenv import load_dotenv
 from authorization import getToken
+from utilities import time_is_between
 import psycopg2
 from lib.oauthclient.model.model import environment
 from database_connection import get_connection, release_connection
 
-def time_is_between(begin_hour, end_hour):
-    check_time = datetime.now(timezone.utc).time()
-    begin_time = time(begin_hour, 0)
-    end_time = time(end_hour, 0)
-    if begin_time < end_time:
-        return check_time >= begin_time and check_time <= end_time
-    else:
-        return check_time >= begin_time or check_time <= end_time
-    
 
 def fetch_offers():
     if time_is_between(2,6):
@@ -30,12 +21,10 @@ def fetch_offers():
 
     conn = get_connection()
     cur = conn.cursor()
-    print("database connected",flush=True)
 
     cur.execute("SELECT sp.name,st.term,sp.category_id,sp.condition_ids " \
                 "FROM search_profiles sp INNER JOIN search_terms st "\
                 "ON sp.id = st.search_profile_id")
-    print("search profile query success",flush=True)
 
     headers = {
         "Authorization": f"Bearer {token}",
@@ -43,7 +32,6 @@ def fetch_offers():
         "X-EBAY-C-MARKETPLACE-ID": os.getenv("EBAY_MARKETPLACE_ID")
     }
 
-    item_list = []
     seen_ids = set()
 
     rows = cur.fetchmany(5)
@@ -101,23 +89,21 @@ def fetch_offers():
                     }   
                 }
                 if ebayId not in seen_ids and listing["shipping"] >= 0:
-                    item_list.append(listing) 
                     batch.append(listing)
-                    seen_ids.add(ebayId)   
+                    seen_ids.add(ebayId)
+
+            for item in batch:
+                cur.execute("INSERT INTO offers (ebay_id, offer_status, title, price, shipping_cost, item_url)" \
+                            "VALUES (%s,%s,%s,%s,%s,%s)" \
+                            "ON CONFLICT (ebay_id) DO NOTHING",
+                            (item["ebay_id"], "pending", item["title"], item["price"], item["shipping"], item["item_url"])
+                )
+            conn.commit()
+            time.sleep(3)
             redis_instance.rpush("parsing_queue", json.dumps(batch))
             print("batch pushed to parsing queue",flush=True)
         else:
             print("Error:", response.status_code, response.text, flush=True)
 
-    
-
-    for item in item_list:
-        cur.execute("INSERT INTO offers (ebay_id, offer_status, title, price, shipping_cost, item_url)" \
-                    "VALUES (%s,%s,%s,%s,%s,%s)" \
-                    "ON CONFLICT (ebay_id) DO NOTHING",
-                    (item["ebay_id"], "pending", item["title"], item["price"], item["shipping"], item["item_url"])
-        )
-    conn.commit()
     release_connection(conn)
-    print("offers added to the database",flush=True)
         

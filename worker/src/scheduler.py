@@ -21,7 +21,7 @@ def main():
     viability_check_thread = threading.Thread(target=start_viability_worker, daemon=True)
     viability_check_thread.start()
 
-    schedule.every(20).minutes.do(fetch_offers)
+    schedule.every(5).minutes.do(fetch_offers)
     schedule.every().day.at("03:00", "Europe/Amsterdam").do(update_offer_status)
     schedule.every().day.at("04:00", "Europe/Amsterdam").do(price_stats)
     #backup contents of database to sd card?

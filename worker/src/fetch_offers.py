@@ -76,6 +76,7 @@ def fetch_offers():
                     "shipping": int(float(shipping_cost)*100),
                     "search_profile": sp_name,
                     "item_url": item["itemWebUrl"],
+                    "image_url": item["image"]["imageUrl"],
                     "condition":item["conditionId"],
                     "category_id":category_id,
                     "viable": False,
@@ -93,10 +94,10 @@ def fetch_offers():
                     seen_ids.add(ebayId)
 
             for item in batch:
-                cur.execute("INSERT INTO offers (ebay_id, offer_status, title, price, shipping_cost, item_url)" \
-                            "VALUES (%s,%s,%s,%s,%s,%s)" \
+                cur.execute("INSERT INTO offers (ebay_id, offer_status, title, price, shipping_cost, item_url, image_url, search_profile_id)" \
+                            "VALUES (%s,%s,%s,%s,%s,%s,%s)" \
                             "ON CONFLICT (ebay_id) DO NOTHING",
-                            (item["ebay_id"], "pending", item["title"], item["price"], item["shipping"], item["item_url"])
+                            (item["ebay_id"], "pending", item["title"], item["price"], item["shipping"], item["item_url"], item["image_url"], item["search_profile"])
                 )
             conn.commit()
             time.sleep(3)

@@ -1,7 +1,7 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, Session
 from fastapi import Depends
-from dotevn import load_dotenv
+from dotenv import load_dotenv
 from fastapi import Depends
 import os
 

@@ -40,6 +40,15 @@ CREATE TABLE item_data
 	FOREIGN KEY(item_condition_id) REFERENCES item_conditions(id) ON DELETE CASCADE
 );
 
+CREATE TABLE search_profiles
+(
+	id serial PRIMARY KEY,
+	name text NOT NULL UNIQUE,
+	category_id int NOT NULL,
+	condition_ids text NOT NULL,
+	FOREIGN KEY(category_id) REFERENCES categories(id) ON DELETE CASCADE
+);
+
 CREATE TYPE o_status AS ENUM ('pending', 'not viable', 'price checked', 'old', 'ended', 'sold');
 CREATE TABLE offers
 (
@@ -56,15 +65,6 @@ CREATE TABLE offers
 	created_at timestamp DEFAULT NOW(),
 	FOREIGN KEY(item_condition_id) REFERENCES item_conditions(id) ON DELETE SET NULL,
 	FOREIGN KEY(search_profile_id) REFERENCES search_profiles(id) ON DELETE SET NULL
-);
-
-CREATE TABLE search_profiles
-(
-	id serial PRIMARY KEY,
-	name text NOT NULL UNIQUE,
-	category_id int NOT NULL,
-	condition_ids text NOT NULL,
-	FOREIGN KEY(category_id) REFERENCES categories(id) ON DELETE CASCADE
 );
 
 CREATE TABLE search_terms

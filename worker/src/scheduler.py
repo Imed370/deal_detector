@@ -11,10 +11,11 @@ from authorization import loadConfigFromEnvFile
 from database_connection import init_pool
 
 def main():
+    time.sleep(5)
     loadConfigFromEnvFile()
     init_pool()
-    
     time.sleep(5)
+    
     worker_thread = threading.Thread(target=start_parsing_worker, daemon=True)
     worker_thread.start()
 

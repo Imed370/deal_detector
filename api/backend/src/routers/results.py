@@ -1,11 +1,12 @@
-from fastapi import APIRouter
-from utils import get_db
+from fastapi import APIRouter, Depends
+from backend.src.utils import get_db
 from pydantic import BaseModel
+from sqlalchemy.orm import Session
 
 router = APIRouter()
 
 @router.get("/results/{search_profile_id}/{deals_only}")
-def endpoint_get_results(search_profile_id: int, deals_only: Boolean, db: Session = Depends(get_db)):
+def endpoint_get_results(search_profile_id: int, deals_only: bool, db: Session = Depends(get_db)):
     if not deals_only:
         response = db.execute("SELECT ebay_id, item_condition_id, title, price, shipping_cost, item_url, image_url "/
                               "FROM offers WHERE search_profile_id = {search_profile_id}"

@@ -4,6 +4,7 @@ An automatic tool for monitoring ebay offers based on user defined search profil
 <br>
 
 # Table of Contents
+- [Link to dashboard with example data](#live-view-of-dashboard-with-example-data)
 - [Architecture Diagram](#architecture-and-workflow)  
 - [Getting Started](#getting-started)
   - [Prerequisites](#prerequisites)
@@ -16,6 +17,8 @@ An automatic tool for monitoring ebay offers based on user defined search profil
 - [License](#license)
 <br>
 <br>
+
+# Live view of dashboard with example data
 
 # Architecture and Workflow
 ![image](images/deal_detection.png)

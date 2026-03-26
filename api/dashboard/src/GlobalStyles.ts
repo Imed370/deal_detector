@@ -4,11 +4,11 @@ const GlobalStyle = createGlobalStyle`
     *{
         box-sizing: border-box;
         padding: 0;
-        font-family: "Source Sans Pro", sans-serif;
+        font-family: sans-serif;
     }
     
     body{
-        background: #270079;
+        background: #111525;
     }
 
     .navbar{
@@ -30,6 +30,12 @@ const GlobalStyle = createGlobalStyle`
 
     .page{
         margin-top: 80px;
+    }
+
+    @media screen and (max-width: 960px){
+        .page{
+            margin-top: 60px;
+        }
     }
 `;
 export default GlobalStyle;

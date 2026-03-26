@@ -62,6 +62,8 @@ CREATE TABLE offers
 	item_url text NOT NULL,
 	image_url text,
 	search_profile_id int,
+	favorite boolean NOT NULL DEFAULT FALSE,
+	not_interested boolean NOT NULL DEFAULT FALSE,
 	created_at timestamp DEFAULT NOW(),
 	FOREIGN KEY(item_condition_id) REFERENCES item_conditions(id) ON DELETE SET NULL,
 	FOREIGN KEY(search_profile_id) REFERENCES search_profiles(id) ON DELETE SET NULL

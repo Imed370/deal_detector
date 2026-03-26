@@ -57,11 +57,35 @@ export const StatsandUsageContainer = styled.div`
 
 export const TopItemsContainer = styled.div`
     background: #161c31;
-    display: flex;
-    flex-direction: column;
-    height: 35%;
     border-radius: 10px;
     margin: 5px 0 5px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 650px;      
+
+    @media screen and (max-width: 960px){
+        height: 250px;
+    }
+`;
+
+export const TopItemsInnerContainer = styled.div`
+    background: #161c31;
+    display: flex;
+    flex-direction: column;
+    height: 90%;
+    width: 100%;
+    padding: 20px;
+
+    @media screen and (max-width: 960px){
+        height: 100%;
+    }
+`;
+
+export const TopItemsHeading = styled.h3`
+    color: #ffffff;
+    margin-left: 10px;
+    margin-top: 0;
 `;
 
 export const RecentDealsContainer = styled.div`

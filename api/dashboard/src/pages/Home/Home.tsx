@@ -1,3 +1,4 @@
+import TopItemsBarChart from "./charts/TopItemsBarChart"
 import{
     CategoriesAndAPIUsage,
     DashBoardContainer,
@@ -8,7 +9,9 @@ import{
     StatsandUsageContainer,
     StatsContainer,
     TopItemsContainer,
-    HomeHeading
+    HomeHeading,
+    TopItemsHeading,
+    TopItemsInnerContainer
 }from "./Home.elements"
 
 const Home = () => {
@@ -19,6 +22,10 @@ const Home = () => {
                 <DashBoardContainer>
                     <ItemsAndDealsContainer>
                         <TopItemsContainer>
+                            <TopItemsInnerContainer>
+                                <TopItemsHeading>Top Items</TopItemsHeading>
+                                <TopItemsBarChart />
+                            </TopItemsInnerContainer>
                         </TopItemsContainer>
                         <RecentDealsContainer>
                         </RecentDealsContainer>

@@ -1,23 +1,10 @@
 import styled from "styled-components"
-import {Link} from "react-router-dom"
 
 export const Homepage = styled.div`
     background: #111525;
 `;
 
-export const HomeHeading = styled.h1`
-    color: #ffffff;
-    padding-left: 35px;
-    padding-top: 1rem;
-    margin-bottom: 0;
-
-    @media screen and (max-width: 960px){
-        padding-left: 10px;
-    }
-`;
-
 export const DashBoardContainer = styled.div`
-    background: #111525;
     display: flex;
     felx-direction: row;
     width: 100%;
@@ -28,68 +15,67 @@ export const DashBoardContainer = styled.div`
     }
 `;
 
-export const ItemsAndDealsContainer = styled.div`
-    background: #111525;
+export const OffersAndDealsContainer = styled.div`
     display: flex;
     flex-direction: column;
-    width: 60%;
+    width: 40%;
+    height: 800px;         
     margin: 0.5rem 5px 0.5rem auto;
 
     @media screen and (max-width: 960px){
+        height: 600px;
         width: 95%;
         margin: 0 auto 0 auto;
     }
 
 `;
 
-export const StatsandUsageContainer = styled.div`
-    background: #111525;
+export const TimerCategoriesUpdateContainer = styled.div`
     display: flex;
     flex-direction: column;
     width: 35%;
-    margin: 0.5rem auto 0.5rem 5px;
+    height: 800px;  
+    margin: 0.5rem 5px 0.5rem 5px;
 
     @media screen and (max-width: 960px){
+        height: 600px;
         width: 95%;
         margin: 0 auto 0 auto;
     }
 `;
 
-export const TopItemsContainer = styled.div`
+export const StatsProfilesContainer = styled.div`
+    display: flex;
+    flex-direction: column;
+    width: 20%;
+    height: 800px; 
+    margin: 0.5rem auto 0.5rem 5px;
+
+    @media screen and (max-width: 960px){
+        height: 600px; 
+        width: 95%;
+        margin: 0 auto 0 auto;
+    }
+`;
+
+export const OffersChartContainer = styled.div`
     background: #161c31;
     border-radius: 10px;
     margin: 5px 0 5px 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 650px;      
-
-    @media screen and (max-width: 960px){
-        height: 250px;
-    }
-`;
-
-export const TopItemsInnerContainer = styled.div`
-    background: #161c31;
+    padding: 20px;
     display: flex;
     flex-direction: column;
-    height: 90%;
-    width: 100%;
-    padding: 20px;
-
-    @media screen and (max-width: 960px){
-        height: 100%;
-    }
+    height: 40%;  
 `;
 
-export const TopItemsHeading = styled.h3`
+export const Heading3 = styled.h3`
     color: #ffffff;
-    margin-left: 10px;
-    margin-top: 0;
+    margin: 0 0 10px 10px;
 `;
 
 export const RecentDealsContainer = styled.div`
     background: #161c31;
+    padding: 20px;
     display: flex;
     flex-direction: column;
     height: 60%;
@@ -97,32 +83,116 @@ export const RecentDealsContainer = styled.div`
     margin: 5px 0 5px 0;
 `;
 
-export const StatsContainer = styled.div`
+export const ApiMonthlyContainer = styled.div`
     background: #161c31;
     display: flex;
     flex-direction: column;
-    height: 35%;
+    height: 40%;
+    border-radius: 10px;
+    margin: 5px 0 5px 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center
+`;
+
+export const CategoriesAndAPIUsage = styled.div`
+    display: flex;
+    flex-direction: row;
+    height: 50%;
     border-radius: 10px;
     margin: 5px 0 5px 0;
 `;
 
-export const CategoriesAndAPIUsage = styled.div`
+export const ApiChartsContainer = styled.div`
+    width: 40%;
+    height: 100%;
     background: #161c31;
-    display: flex;
-    flex-direction: row;
-    height: 40%;
+    margin-left: 5px;
     border-radius: 10px;
-    margin: 5px 0 5px 0;
+`;
+
+export const TopCategoriesContainer = styled.div`
+    width: 100%;
+    height: 100%;
+    background: #161c31;
+    margin: 5px 5px 5px 0;
+    border-radius: 10px;
+    padding: 30px;
 `;
 
 export const RecentUpdates = styled.div`
     background: #161c31;
     display: flex;
-    flex-direction: row;
-    height: 20%;
+    flex-direction: column;
+    height: 30%;
     border-radius: 10px;
     margin: 5px 0 5px 0;
+    padding: 20px;
 `;
+
+export const UpdatesContainer = styled.div`
+    height: 80%;
+    width: 100%;
+    color: #939393;
+    padding: 20px;
+`;
+
+export const UptimeAndFetchTime = styled.div`
+    display: flex;
+    flex-direction: row;
+    height: 20%;
+    margin: 5px 0 5px 0;
+`;
+
+export const Uptime = styled.div`
+    background: linear-gradient(135deg, #20d7d2 0%, #39c6f0 45%, #6d7df7 100%);
+    height: 100%;
+    width: 50%;
+    margin: 0 5px 0 0;
+    border-radius: 10px;
+`;
+
+export const FetchTime = styled.div`
+    background: linear-gradient(135deg, #d86adf 0%, #a66cf5 45%, #6f86f7 100%);
+    height: 100%;
+    width: 50%;
+    margin: 0 0 0 5px;
+    border-radius: 10px;
+`;
+
+export const TimerHeading = styled.h3`
+    color: #ffffff;
+    margin-left: 1rem;
+`;
+
+export const TimerValue =  styled.h1`
+    color: #ffffff;
+    margin-left: 1rem;
+    
+    @media screen and (max-width: 960px){
+        font-size: 1.5rem;
+    }
+
+`;
+
+export const FavoritesAndNotifications = styled.div`
+    height: 20%;
+    margin: 5px 0 5px 0;
+`;
+
+export const ApiDailyContainer = styled.div`
+    background: #161c31;
+    margin: 5px 0 5px 0;
+    height: 40%;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+`;
+
+
 
 
 

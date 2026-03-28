@@ -3,6 +3,12 @@ An automatic tool for monitoring ebay offers based on user defined search profil
 <br>
 <br>
 
+# TODO
+- Item Viablity Check
+- Deal Detection
+- Android App
+- Add support for other item categories
+
 # Table of Contents
 - [Link to dashboard with example data](#live-view-of-dashboard-with-example-data)
 - [Architecture Diagram](#architecture-and-workflow)  
@@ -58,7 +64,7 @@ Create a .env file in the project root with these fields:
 
 ### Commands to manage the docker containers (Open a command prompt in the project root)
 
-To build the containers for the first time:
+To build and start the containers:
 ```
 docker compose up
 ```

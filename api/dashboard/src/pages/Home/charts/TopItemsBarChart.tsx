@@ -1,4 +1,3 @@
-import styled from "styled-components";
 import{
     BarChart,
     Bar,
@@ -9,45 +8,40 @@ import{
     ResponsiveContainer
 } from "recharts"
 
-const test_data = [
-    {
-        category_name: "Laptops",
-        offers: 1767,
-        deals: 137
-    },
-    {
-        category_name: "Watches",
-        offers: 245,
-        deals: 53
-    },
-    {
-        category_name: "Phones",
-        offers: 2398,
-        deals: 421
-    },
-    {
-        category_name: "Consoles",
-        offers: 1403,
-        deals: 97
-    },
-    {
-        category_name: "GPUs",
-        offers: 867,
-        deals: 56
-    }
-]
+
+type Propdata = {
+    name: string,
+    offers: number,
+    deals: number
+}[];
+
+type Props = {
+    data: Propdata
+}
 
 
-const TopItemsBarChart = () => {
+const TopItemsBarChart = ({data}: Props) => {
     return(
         <>
             <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={test_data} responsive>
+                <BarChart data={data} responsive layout="vertical">
+                    <defs>
+                        <linearGradient id="blueGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#20d7d2" />
+                        <stop offset="45%" stopColor="#39c6f0" />
+                        <stop offset="100%" stopColor="#6d7df7" />
+                        </linearGradient>
+                        <linearGradient id="purpleGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#d86adf" />
+                        <stop offset="45%" stopColor="#a66cf5" />
+                        <stop offset="100%" stopColor="#6f86f7" />
+                        </linearGradient>
+                    </defs>
                     <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="category_name" />
-                    <YAxis />
-                    <Bar dataKey="offers" fill="#2563eb" />
-                    <Bar dataKey="deals" fill="#8b5cf6" />
+                    <XAxis type="number"/>
+                    <YAxis dataKey="name" type="category"/>
+                    <Bar dataKey="offers" fill="url(#blueGradient)" />
+                    <Bar dataKey="deals" fill="url(#purpleGradient)" />
                     <Legend />
                 </BarChart>
             </ResponsiveContainer>

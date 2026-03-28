@@ -1,43 +1,84 @@
 import TopItemsBarChart from "./charts/TopItemsBarChart"
+import RecentDeals from "./charts/RecentDeals"
+import ApiUsagePieChart from "./charts/APIUsagePieChart"
+import OffersLineChart from "./charts/OffersLineChart"
+import {apidata1, apidata2, category_data} from "./Home.testdata"
 import{
-    CategoriesAndAPIUsage,
     DashBoardContainer,
     Homepage,
-    ItemsAndDealsContainer,
+    OffersAndDealsContainer,
     RecentDealsContainer,
+    TimerCategoriesUpdateContainer,
+    ApiMonthlyContainer,
+    OffersChartContainer,
+    StatsProfilesContainer,
     RecentUpdates,
-    StatsandUsageContainer,
-    StatsContainer,
-    TopItemsContainer,
-    HomeHeading,
-    TopItemsHeading,
-    TopItemsInnerContainer
+    Uptime,
+    FavoritesAndNotifications,
+    FetchTime,
+    UptimeAndFetchTime,
+    TimerValue,
+    Heading3,
+    TimerHeading,
+    UpdatesContainer,
+    TopCategoriesContainer,
+    ApiDailyContainer
+
 }from "./Home.elements"
 
 const Home = () => {
     return (
         <>
             <Homepage className="page">
-                <HomeHeading>Overview</HomeHeading>
                 <DashBoardContainer>
-                    <ItemsAndDealsContainer>
-                        <TopItemsContainer>
-                            <TopItemsInnerContainer>
-                                <TopItemsHeading>Top Items</TopItemsHeading>
-                                <TopItemsBarChart />
-                            </TopItemsInnerContainer>
-                        </TopItemsContainer>
+                    <OffersAndDealsContainer>
                         <RecentDealsContainer>
+                            <RecentDeals />
                         </RecentDealsContainer>
-                    </ItemsAndDealsContainer>
-                    <StatsandUsageContainer>
-                        <StatsContainer>
-                        </StatsContainer>
-                        <CategoriesAndAPIUsage>
-                        </CategoriesAndAPIUsage>
+                        <OffersChartContainer>
+                            <Heading3>New Offers</Heading3>
+                            <OffersLineChart />
+                        </OffersChartContainer>
+                    </OffersAndDealsContainer>
+                    <TimerCategoriesUpdateContainer>
+                        <UptimeAndFetchTime>
+                            <Uptime>
+                                <TimerHeading>Uptime</TimerHeading>
+                                <TimerValue>01:17:03:57</TimerValue>
+                            </Uptime>
+                            <FetchTime>
+                                <TimerHeading>Last Fetch</TimerHeading>
+                                <TimerValue>03:32</TimerValue>
+                            </FetchTime>
+                        </UptimeAndFetchTime>
+                        <TopCategoriesContainer>
+                            <Heading3>Top Categories</Heading3>
+                            <TopItemsBarChart data={category_data} />
+                        </TopCategoriesContainer>
                         <RecentUpdates>
+                            <Heading3>Recent System Updates</Heading3>
+                            <UpdatesContainer>
+                                <ul>
+                                    <li>Version 0.1: Dashboard Update</li>
+                                    <li>Version 0.1: Initial System Test</li>
+                                </ul>
+                            </UpdatesContainer>
                         </RecentUpdates>
-                    </StatsandUsageContainer>
+                    </TimerCategoriesUpdateContainer>
+                    <StatsProfilesContainer>
+                        <FavoritesAndNotifications>
+
+                        </FavoritesAndNotifications>
+                        
+                        <ApiDailyContainer>
+                            <Heading3>Api Usage Today</Heading3>
+                            <ApiUsagePieChart data={apidata1}/>
+                        </ApiDailyContainer>
+                        <ApiMonthlyContainer>
+                            <Heading3>Api Usage This Month</Heading3>
+                            <ApiUsagePieChart data={apidata2}/>
+                        </ApiMonthlyContainer>
+                    </StatsProfilesContainer>
                 </DashBoardContainer>
                 
             </Homepage>

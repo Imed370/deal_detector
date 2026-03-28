@@ -25,6 +25,9 @@ const Navbar = () => {
                             <NavLinks className="link" to="/" onClick={() => setMenuOpen(false)}>Dashboard</NavLinks>
                         </NavItem>
                         <NavItem>
+                            <NavLinks className="link" to="/" onClick={() => setMenuOpen(false)}>Results</NavLinks>
+                        </NavItem>
+                        <NavItem>
                             <NavLinks className="link" to="/" onClick={() => setMenuOpen(false)}>Analytics</NavLinks>
                         </NavItem>
                         <NavItem>

@@ -2,7 +2,7 @@ import TopItemsBarChart from "./charts/TopItemsBarChart"
 import RecentDeals from "./charts/RecentDeals"
 import ApiUsagePieChart from "./charts/APIUsagePieChart"
 import OffersLineChart from "./charts/OffersLineChart"
-import {apidata1, apidata2, category_data} from "./Home.testdata"
+import {apidata1, apidata2, category_data, recent_deals_data, linechart_test_data} from "./Home.testdata"
 import{
     DashBoardContainer,
     Homepage,
@@ -22,7 +22,11 @@ import{
     TimerHeading,
     UpdatesContainer,
     TopCategoriesContainer,
-    ApiDailyContainer
+    ApiDailyContainer,
+    AcitiveSearchProfiles,
+    FavoritesContainer,
+    MenuLogo,
+    LinkWrapper
 
 }from "./Home.elements"
 
@@ -33,11 +37,11 @@ const Home = () => {
                 <DashBoardContainer>
                     <OffersAndDealsContainer>
                         <RecentDealsContainer>
-                            <RecentDeals />
+                            <RecentDeals data={recent_deals_data} />
                         </RecentDealsContainer>
                         <OffersChartContainer>
-                            <Heading3>New Offers</Heading3>
-                            <OffersLineChart />
+                            <Heading3>New Offers This Week</Heading3>
+                            <OffersLineChart data={linechart_test_data}/>
                         </OffersChartContainer>
                     </OffersAndDealsContainer>
                     <TimerCategoriesUpdateContainer>
@@ -67,9 +71,19 @@ const Home = () => {
                     </TimerCategoriesUpdateContainer>
                     <StatsProfilesContainer>
                         <FavoritesAndNotifications>
-
+                            <LinkWrapper className="link" to="/">
+                                <AcitiveSearchProfiles>
+                                    <MenuLogo src="/ActiveProfilesIcon.png" />
+                                    <h3>Search Profiles</h3>
+                                </AcitiveSearchProfiles>
+                            </LinkWrapper>
+                            <LinkWrapper className="link" to="/">
+                                <FavoritesContainer>
+                                    <MenuLogo src="/FavoritesIcon2.png" />
+                                    Saved Listings
+                                </FavoritesContainer>
+                            </LinkWrapper>
                         </FavoritesAndNotifications>
-                        
                         <ApiDailyContainer>
                             <Heading3>Api Usage Today</Heading3>
                             <ApiUsagePieChart data={apidata1}/>

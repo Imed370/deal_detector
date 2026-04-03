@@ -3,40 +3,18 @@ import { Link } from "react-router-dom";
 import { Heading3 } from "../Home.elements";
 import ItemList from "../../../components/ItemList/ItemList";
 
-const data = [
-    {
-        imageUrl: "https://i.ebayimg.com/images/g/WIoAAeSwlAFprzgW/s-l225.jpg",
-        itemUrl: "",
-        title: "Examlpe Item",
-        price: "27.99€"
-    },
-    {
-        imageUrl: "https://i.ebayimg.com/images/g/Ql8AAeSwnWRprzhj/s-l225.jpg",
-        itemUrl: "",
-        title: "Examlpe Item 2",
-        price: "162.99€"
-    },
-    {
-        imageUrl: "https://i.ebayimg.com/images/g/XKsAAeSw1adprzf8/s-l225.jpg",
-        itemUrl: "",
-        title: "Examlpe Item 3",
-        price: "34.57€"
-    },
-    {
-        imageUrl: "https://i.ebayimg.com/images/g/BCsAAeSwD7Rpry2d/s-l225.jpg",
-        itemUrl: "",
-        title: "Examlpe Item 4",
-        price: "29.99€"
-    },
-    {
-        imageUrl: "https://i.ebayimg.com/images/g/ygcAAeSwq0tpryon/s-l225.jpg",
-        itemUrl: "",
-        title: "Examlpe Item 5",
-        price: "122.98€"
-    }
-]
+type PropData = {
+    imageUrl: string,
+    itemUrl: string,
+    title: string,
+    price: string
+}[];
 
-export const RecentDeals = () => {
+type Props = {
+    data: PropData
+}
+
+export const RecentDeals = ({data}: Props) => {
     return (
         <>
             <Container>

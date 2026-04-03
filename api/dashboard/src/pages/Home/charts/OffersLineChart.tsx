@@ -9,15 +9,17 @@ import {
   ResponsiveContainer
 } from "recharts";
 
-const data = [
-  { name: "Mon", deals: 30, offers: 20 },
-  { name: "Tue", deals: 45, offers: 35 },
-  { name: "Wed", deals: 28, offers: 40 },
-  { name: "Thu", deals: 50, offers: 30 },
-  { name: "Fri", deals: 42, offers: 38 },
-];
+type PropData = {
+    name: string,
+    deals: number,
+    offers: number
+}[];
 
-const OffersLineChart = () => {
+type Props = {
+    data: PropData
+}
+
+const OffersLineChart = ({data}: Props) => {
     return (
         <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data}>

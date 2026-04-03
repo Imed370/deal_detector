@@ -18,7 +18,3 @@ def serveReact():
 def get_root():
     return {"message": "Api is running"}
 
-
-#use sqlalchemy to make database session 
-#functions in endpoints to call queries files
-#oauth for authentication?

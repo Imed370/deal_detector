@@ -1,4 +1,5 @@
 import styled from "styled-components"
+import { Link } from "react-router-dom";
 
 export const Homepage = styled.div`
     background: #111525;
@@ -116,7 +117,7 @@ export const TopCategoriesContainer = styled.div`
     width: 100%;
     height: 100%;
     background: #161c31;
-    margin: 5px 5px 5px 0;
+    margin: 5px 0 5px 0;
     border-radius: 10px;
     padding: 30px;
 `;
@@ -179,11 +180,13 @@ export const TimerValue =  styled.h1`
 export const FavoritesAndNotifications = styled.div`
     height: 20%;
     margin: 5px 0 5px 0;
+    display: flex;
+    flex-direction: column;
 `;
 
 export const ApiDailyContainer = styled.div`
     background: #161c31;
-    margin: 5px 0 5px 0;
+    margin: 7px 0 5px 0;
     height: 40%;
     border-radius: 10px;
     padding: 20px;
@@ -192,7 +195,40 @@ export const ApiDailyContainer = styled.div`
     align-items: center;
 `;
 
+export const FavoritesContainer = styled.div`
+    height: 100%;
+    width: 100%;
+    margin: 5px 0 0 0;
+    padding: 20px;
+    background: #161c31;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+`;
 
+export const AcitiveSearchProfiles = styled.div`
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 20px;
+    background: #161c31;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+`;
+
+export const MenuLogo = styled.img`
+    height: 100%;
+    margin-left: 10px;
+`;
+
+export const LinkWrapper = styled(Link)`
+    font-weight: bold;
+    height: 47%;
+    margin-bottom: 5px;
+`;
 
 
 

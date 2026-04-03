@@ -14,7 +14,7 @@ type Props = {
 const APIUsagePieChart = ({data}: Props) => {
   return (
     <RadialBarChart
-        style={{ width: '90%', height: '90%'}}
+        style={{ width: '100%', height: '100%'}}
         innerRadius="65%"
         outerRadius="100%"
         data={data}

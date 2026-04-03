@@ -44,9 +44,9 @@ def endpoint_get_top_categories(current_user=Depends(get_current_user), db: Sess
     query = text("""
                 SELECT c.name, count(*) AS offer_count
                 FROM offers o 
-                JOIN item_consditions ic ON o.item_condition_id = ic.id
+                JOIN item_conditions ic ON o.item_condition_id = ic.id
                 JOIN items i ON i.name = ic.item_name
-                JOIN category c ON c.id = i.category_id
+                JOIN categories c ON c.id = i.category_id
                 GROUP BY c.name
                 ORDER BY offer_count DESC;
             """)

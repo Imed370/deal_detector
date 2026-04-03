@@ -3,7 +3,7 @@ from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from pwdlib import PasswordHash
 import os, jwt
 from dotenv import load_dotenv
-from .utils import get_db
+from backend.src.utils import get_db
 from sqlalchemy import text
 from datetime import datetime, timedelta, timezone
 from sqlalchemy.orm import Session
@@ -13,7 +13,7 @@ load_dotenv()
 
 SECRET_KEY = os.getenv("JWT_SECRET_KEY")
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 60
+ACCESS_TOKEN_EXPIRE_MINUTES = 120
 
 password_hash = PasswordHash.recommended()
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/token")
@@ -21,15 +21,18 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/token")
 
 @router.post("/token")
 def get_auth_token(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
+    print("### Login Token Request called", flush=True)
     user = authenticate_user(db, form_data.username, form_data.password)
     if not user:
+        print("### authentication failed", flush=True)
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect username or password",
             headers={"WWW-Authenticate": "Bearer"},
         )
-
-    access_token = create_access_token(subject=user["name"])
+    print("### Authentication success", flush=True)
+    access_token = create_access_token(subject=user["username"])
+    print("### Access Token created", flush=True)
     return {
         "access_token": access_token,
         "token_type": "bearer",
@@ -40,9 +43,9 @@ def get_auth_token(form_data: OAuth2PasswordRequestForm = Depends(), db: Session
 def get_user_by_name(db: Session, username: str):
     result = db.execute(
         text("""
-            SELECT id, name, password_hash
+            SELECT username, password_hash
             FROM users
-            WHERE name = :name
+            WHERE username = :name
         """),
         {"name": username},
     )
@@ -51,8 +54,10 @@ def get_user_by_name(db: Session, username: str):
 def authenticate_user(db: Session, username: str, password: str):
     user = get_user_by_name(db, username)
     if not user:
+        print("### No user found from db", flush=True)
         return None
     if not password_hash.verify(password, user["password_hash"]):
+        print("### Password hash didnt match", flush=True)
         return None
     return user
 

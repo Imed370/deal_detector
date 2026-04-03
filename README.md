@@ -59,6 +59,7 @@ Create a .env file in the project root with these fields:
 - EBAY_MARKETPLACE_ID
 - REDIS_HOST=redis
 - REDIS_PORT
+- JWT_SECRET_KEY
 <br>
 <br>
 

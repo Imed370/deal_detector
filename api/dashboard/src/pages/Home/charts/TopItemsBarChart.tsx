@@ -7,20 +7,15 @@ import{
     Legend,
     ResponsiveContainer
 } from "recharts"
+import { useTopCategories } from "../../../utils/queries";
 
+const TopItemsBarChart = () => {
 
-type Propdata = {
-    name: string,
-    offers: number,
-    deals: number
-}[];
+    const { data, isLoading, error } = useTopCategories();
 
-type Props = {
-    data: Propdata
-}
-
-
-const TopItemsBarChart = ({data}: Props) => {
+    if(isLoading) return <div>Loading...</div>
+    if(error) return <div>Error While Loading Data...</div>
+    
     return(
         <>
             <ResponsiveContainer width="100%" height="100%">

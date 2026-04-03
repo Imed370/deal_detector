@@ -2,19 +2,16 @@ import styled from "styled-components";
 import { Link } from "react-router-dom";
 import { Heading3 } from "../Home.elements";
 import ItemList from "../../../components/ItemList/ItemList";
+import { useRecentDeals } from "../../../utils/queries";
 
-type PropData = {
-    imageUrl: string,
-    itemUrl: string,
-    title: string,
-    price: string
-}[];
 
-type Props = {
-    data: PropData
-}
+export const RecentDeals = () => {
 
-export const RecentDeals = ({data}: Props) => {
+    const { data, isLoading, error } = useRecentDeals();
+
+    if(isLoading) return <Container>Loading...</Container>
+    if(error) return <Container>Error While Loading Data...</Container>
+
     return (
         <>
             <Container>

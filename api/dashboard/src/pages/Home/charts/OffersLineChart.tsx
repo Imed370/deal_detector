@@ -8,18 +8,17 @@ import {
   CartesianGrid,
   ResponsiveContainer
 } from "recharts";
+import { useNewOffers } from "../../../utils/queries";
 
-type PropData = {
-    name: string,
-    deals: number,
-    offers: number
-}[];
 
-type Props = {
-    data: PropData
-}
+const OffersLineChart = () => {
 
-const OffersLineChart = ({data}: Props) => {
+    const { data, isLoading, error} = useNewOffers();
+
+    if(isLoading) return <div>Loading...</div>
+    if(error) return <div>Error While Loading Data...</div>
+
+    
     return (
         <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data}>

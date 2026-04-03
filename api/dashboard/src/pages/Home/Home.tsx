@@ -2,7 +2,8 @@ import TopItemsBarChart from "./charts/TopItemsBarChart"
 import RecentDeals from "./charts/RecentDeals"
 import ApiUsagePieChart from "./charts/APIUsagePieChart"
 import OffersLineChart from "./charts/OffersLineChart"
-import {apidata1, apidata2, category_data, recent_deals_data, linechart_test_data} from "./Home.testdata"
+import Navbar from "../../components/NavBar/Navbar"
+import { useMetrics } from "../../utils/queries"
 import{
     DashBoardContainer,
     Homepage,
@@ -31,33 +32,37 @@ import{
 }from "./Home.elements"
 
 const Home = () => {
+
+    const { data: metrics } = useMetrics();
+
     return (
         <>
+            <Navbar />
             <Homepage className="page">
                 <DashBoardContainer>
                     <OffersAndDealsContainer>
                         <RecentDealsContainer>
-                            <RecentDeals data={recent_deals_data} />
+                            <RecentDeals />
                         </RecentDealsContainer>
                         <OffersChartContainer>
                             <Heading3>New Offers This Week</Heading3>
-                            <OffersLineChart data={linechart_test_data}/>
+                            <OffersLineChart />
                         </OffersChartContainer>
                     </OffersAndDealsContainer>
                     <TimerCategoriesUpdateContainer>
                         <UptimeAndFetchTime>
                             <Uptime>
                                 <TimerHeading>Uptime</TimerHeading>
-                                <TimerValue>01:17:03:57</TimerValue>
+                                <TimerValue>{metrics?.started_at}</TimerValue>
                             </Uptime>
                             <FetchTime>
                                 <TimerHeading>Last Fetch</TimerHeading>
-                                <TimerValue>03:32</TimerValue>
+                                <TimerValue>{metrics?.fetched_at}</TimerValue>
                             </FetchTime>
                         </UptimeAndFetchTime>
                         <TopCategoriesContainer>
                             <Heading3>Top Categories</Heading3>
-                            <TopItemsBarChart data={category_data} />
+                            <TopItemsBarChart />
                         </TopCategoriesContainer>
                         <RecentUpdates>
                             <Heading3>Recent System Updates</Heading3>
@@ -86,11 +91,11 @@ const Home = () => {
                         </FavoritesAndNotifications>
                         <ApiDailyContainer>
                             <Heading3>Api Usage Today</Heading3>
-                            <ApiUsagePieChart data={apidata1}/>
+                            <ApiUsagePieChart />
                         </ApiDailyContainer>
                         <ApiMonthlyContainer>
                             <Heading3>Api Usage This Month</Heading3>
-                            <ApiUsagePieChart data={apidata2}/>
+                            <ApiUsagePieChart />
                         </ApiMonthlyContainer>
                     </StatsProfilesContainer>
                 </DashBoardContainer>
@@ -100,3 +105,4 @@ const Home = () => {
     )
 }
 export default Home
+

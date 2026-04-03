@@ -2,6 +2,7 @@ import requests
 import json
 import os, time
 import redis
+from datetime import datetime, timezone
 from dotenv import load_dotenv
 from authorization import getToken
 from utilities import time_is_between
@@ -105,6 +106,21 @@ def fetch_offers():
             print("batch pushed to parsing queue",flush=True)
         else:
             print("Error:", response.status_code, response.text, flush=True)
+        
+        now = datetime.now(timezone.now)
+        day_key = f"metrics:ebay_api_calls:daily:{now:%Y-%m-%d}"
+        month_key = f"metrics:ebay_api_calls:monthly:{now:%Y-%m}"
+
+        pipe = redis_instance.pipeline()
+        pipe.incr(day_key, 1)
+        pipe.expire(day_key, 60 * 60 * 24 * 90, nx=True)
+
+        pipe.incr(month_key, 1)
+        pipe.expire(month_key, 60 * 60 * 24 * 730, nx=True)
+
+        pipe.set("last_fetch_timestamp", int(time.time()))
+
+        pipe.execute()
 
     release_connection(conn)
         

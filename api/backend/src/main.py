@@ -5,14 +5,11 @@ from .routers import results, stats
 
 
 app = FastAPI()
-app.mount("/assets", StaticFiles(directory="dist/assets"), name="assets")
 
 app.include_router(results.router)
 app.include_router(stats.router)
 
-@app.get("/")
-def serveReact():
-    return FileResponse("dist/index.html")
+app.mount("/", StaticFiles(directory="dist", html=True), name="frontend")
 
 @app.get("/api")
 def get_root():

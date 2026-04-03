@@ -4,7 +4,7 @@ WORKDIR /app
 
 COPY /dashboard .
 
-RUN npm install && npm run build
+RUN npm ci && npm run build
 
 FROM python:3.11-slim
 

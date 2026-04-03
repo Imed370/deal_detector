@@ -1,4 +1,4 @@
-import { RadialBarChart, RadialBar, Legend, Tooltip } from 'recharts';
+import { RadialBarChart, RadialBar } from 'recharts';
 
 
 type ApiData = {
@@ -50,7 +50,6 @@ const APIUsagePieChart = ({data}: Props) => {
             fill={data[0].fill}
             background
         />
-        <Tooltip formatter={(v, _, props) => props.payload.value} />
     </RadialBarChart>
   );
 };

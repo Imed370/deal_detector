@@ -19,7 +19,7 @@ const TopItemsBarChart = () => {
     return(
         <>
             <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={data} responsive layout="vertical">
+                <BarChart data={data["top_categories"]} responsive layout="vertical">
                     <defs>
                         <linearGradient id="blueGradient" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="#20d7d2" />
@@ -35,8 +35,8 @@ const TopItemsBarChart = () => {
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis type="number"/>
                     <YAxis dataKey="name" type="category"/>
-                    <Bar dataKey="offers" fill="url(#blueGradient)" />
-                    <Bar dataKey="deals" fill="url(#purpleGradient)" />
+                    <Bar dataKey="offer_count" fill="url(#blueGradient)" />
+                    {/* <Bar dataKey="deals" fill="url(#purpleGradient)" /> */}
                     <Legend />
                 </BarChart>
             </ResponsiveContainer>

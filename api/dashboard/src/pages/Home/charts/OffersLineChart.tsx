@@ -21,25 +21,25 @@ const OffersLineChart = () => {
     
     return (
         <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={data}>
+            <LineChart data={data["new_offers"]}>
         
-                <XAxis dataKey="name" axisLine={false} tickLine={false} />
+                <XAxis dataKey="week_start" axisLine={false} tickLine={false} />
                 <YAxis hide />
                 <Tooltip />
                 <Line
                     type="monotone"
-                    dataKey="deals"
+                    dataKey="offer_count"
                     stroke="#d86adf"
                     strokeWidth={2}
                     dot={false}
                 />
-                <Line
+                {/* <Line
                     type="monotone"
                     dataKey="offers"
                     stroke="#39c6f0"
                     strokeWidth={2}
                     dot={false}
-                />
+                /> */}
                 <CartesianGrid strokeDasharray="3 3" />
                 <Legend/>
             </LineChart>

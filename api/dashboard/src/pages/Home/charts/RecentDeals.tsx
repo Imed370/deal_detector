@@ -20,7 +20,7 @@ export const RecentDeals = () => {
                     <HeadingLink className="link" to="/">View All</HeadingLink>
                 </HeadingContainer>
                 <ListContainer>
-                    <ItemList list={data}/>
+                    <ItemList list={data["recent_deals"]}/>
                 </ListContainer>
             </Container>
         </>

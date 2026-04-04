@@ -1,17 +1,22 @@
 import { RadialBarChart, RadialBar } from 'recharts';
-import { useMetrics } from '../../../utils/queries';
 
 
-const APIUsagePieChart = () => {
+type Props = {
+    data: {
+        value: number,
+        name: string,
+        fill: string
+    }[];
+    isLoading: boolean,
+    error: unknown
+};
 
-    const { data, isLoading, error } = useMetrics();
-
+const APIUsagePieChart = ({data, isLoading, error}: Props) => {
     if(isLoading) return <div>Loading...</div>
-    if(error) return <div>Error While Loading Data...</div>
-
+    if(error) return <div>Error...</div>
     return (
         <RadialBarChart
-            style={{ width: '100%', height: '100%'}}
+            style={{ width: '90%', height: '90%'}}
             innerRadius="65%"
             outerRadius="100%"
             data={data}

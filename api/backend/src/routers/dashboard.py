@@ -17,7 +17,7 @@ app_start_time = int(time.time())
 @router.get("/dashboard/recent_deals")
 def endpoint_get_recent_deals(current_user=Depends(get_current_user), db: Session = Depends(get_db)):
     query = text("""
-                SELECT o.title, o.image_url, o.price, o.shipping_cost
+                SELECT o.item_url, o.image_url, o.title, o.price
                 FROM offers o inner join detected_deals d ON o.ebay_id = d.offer_id
                 ORDER BY d.detected_at DESC
                 LIMIT 5

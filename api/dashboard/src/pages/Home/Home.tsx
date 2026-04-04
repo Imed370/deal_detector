@@ -4,6 +4,7 @@ import ApiUsagePieChart from "./charts/APIUsagePieChart"
 import OffersLineChart from "./charts/OffersLineChart"
 import Navbar from "../../components/NavBar/Navbar"
 import { useMetrics } from "../../utils/queries"
+import { useUptime, formatUptime } from "../../utils/timehelper"
 import{
     DashBoardContainer,
     Homepage,
@@ -33,7 +34,18 @@ import{
 
 const Home = () => {
 
-    const { data: metrics } = useMetrics();
+    const { data: metrics, isLoading, error } = useMetrics();
+    const apiDataDaily = [
+        { value: 5000, name: "limit", fill: "#ca08fa" },
+        { value: metrics?.daily_count ?? 0, name: "today", fill: "#ca08fa" }
+    ]
+
+    const apiDataMonthly = [
+        { value: 150000, name: "limit", fill: "#08cafa" },
+        { value: metrics?.monthly_count ?? 0, name: "month", fill: "#08cafa" }
+    ];
+    const fetchTime = useUptime(metrics?.fetched_at)
+    const upTime = useUptime(metrics?.started_at)
 
     return (
         <>
@@ -46,18 +58,18 @@ const Home = () => {
                         </RecentDealsContainer>
                         <OffersChartContainer>
                             <Heading3>New Offers This Week</Heading3>
-                            <OffersLineChart />
+                            <OffersLineChart /> 
                         </OffersChartContainer>
                     </OffersAndDealsContainer>
                     <TimerCategoriesUpdateContainer>
                         <UptimeAndFetchTime>
                             <Uptime>
                                 <TimerHeading>Uptime</TimerHeading>
-                                <TimerValue>{metrics?.started_at}</TimerValue>
+                                <TimerValue>{metrics ? formatUptime(upTime) : "Loading..."}</TimerValue>
                             </Uptime>
                             <FetchTime>
                                 <TimerHeading>Last Fetch</TimerHeading>
-                                <TimerValue>{metrics?.fetched_at}</TimerValue>
+                                <TimerValue>{metrics ? formatUptime(fetchTime) : "Loading..."}</TimerValue>
                             </FetchTime>
                         </UptimeAndFetchTime>
                         <TopCategoriesContainer>
@@ -91,11 +103,11 @@ const Home = () => {
                         </FavoritesAndNotifications>
                         <ApiDailyContainer>
                             <Heading3>Api Usage Today</Heading3>
-                            <ApiUsagePieChart />
+                            <ApiUsagePieChart data={apiDataDaily} isLoading={isLoading} error={error}/>
                         </ApiDailyContainer>
                         <ApiMonthlyContainer>
                             <Heading3>Api Usage This Month</Heading3>
-                            <ApiUsagePieChart />
+                            <ApiUsagePieChart data={apiDataMonthly} isLoading={isLoading} error={error}/>
                         </ApiMonthlyContainer>
                     </StatsProfilesContainer>
                 </DashBoardContainer>

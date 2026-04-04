@@ -23,7 +23,7 @@ def fetch_offers():
     conn = get_connection()
     cur = conn.cursor()
 
-    cur.execute("SELECT sp.name,st.term,sp.category_id,sp.condition_ids " \
+    cur.execute("SELECT sp.id,st.term,sp.category_id,sp.condition_ids " \
                 "FROM search_profiles sp INNER JOIN search_terms st "\
                 "ON sp.id = st.search_profile_id")
 
@@ -37,7 +37,7 @@ def fetch_offers():
 
     rows = cur.fetchmany(5)
     for row in rows:
-        sp_name = row[0]
+        sp_id = row[0]
         term = row[1]
         category_id = row[2]
         conditions = row[3]
@@ -75,7 +75,7 @@ def fetch_offers():
                     "title": item["title"],
                     "price": int(float(item["price"]["value"])*100),
                     "shipping": int(float(shipping_cost)*100),
-                    "search_profile": sp_name,
+                    "search_profile": sp_id,
                     "item_url": item["itemWebUrl"],
                     "image_url": item["image"]["imageUrl"],
                     "condition":item["conditionId"],
@@ -96,7 +96,7 @@ def fetch_offers():
 
             for item in batch:
                 cur.execute("INSERT INTO offers (ebay_id, offer_status, title, price, shipping_cost, item_url, image_url, search_profile_id)" \
-                            "VALUES (%s,%s,%s,%s,%s,%s,%s)" \
+                            "VALUES (%s,%s,%s,%s,%s,%s,%s,%s)" \
                             "ON CONFLICT (ebay_id) DO NOTHING",
                             (item["ebay_id"], "pending", item["title"], item["price"], item["shipping"], item["item_url"], item["image_url"], item["search_profile"])
                 )
@@ -107,7 +107,7 @@ def fetch_offers():
         else:
             print("Error:", response.status_code, response.text, flush=True)
         
-        now = datetime.now(timezone.now)
+        now = datetime.now(timezone.utc)
         day_key = f"metrics:ebay_api_calls:daily:{now:%Y-%m-%d}"
         month_key = f"metrics:ebay_api_calls:monthly:{now:%Y-%m}"
 

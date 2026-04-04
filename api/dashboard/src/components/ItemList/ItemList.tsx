@@ -1,8 +1,8 @@
 import styled from "styled-components";
 
 type ListItemData = {
-    imageUrl: string,
-    itemUrl: string,
+    image_url: string,
+    item_url: string,
     title: string,
     price: string
 };
@@ -15,13 +15,13 @@ const ItemList = ({ list }: Props) => {
     return (
         <List>
             {list.map((item) => (
-                <ListItem key={item.itemUrl}>
+                <ListItem key={item.item_url}>
                     <ImageContainer>
-                        <ListImage src={item.imageUrl} alt="Missing image" />
+                        <ListImage src={item.image_url} alt="Missing image" />
                     </ImageContainer>
                     <p>{item.title}</p>
                     <span>{item.price}</span>
-                    <a href={item.itemUrl} className="link">View</a>
+                    <a href={item.item_url} className="link">View</a>
                 </ListItem>
             ))}
         </List>

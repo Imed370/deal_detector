@@ -24,7 +24,7 @@ jobs:
         run: docker build -t api:ci ./api
 
       - name: Run api tests
-        run: docker run --rm api:ci python -m unittest discover -s tests
+        run: docker run --rm api:ci python -m unittest discover -s backend/tests
 
   # deploy:
   #   name: Deploy

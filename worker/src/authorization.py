@@ -34,7 +34,7 @@ def getToken(environment):
     global token
     print("Token request started",flush=True)
 
-    if token is None or token.token_expiry <= datetime.now(timezone.utc):
+    if token is None or token.token_expiry <= datetime.utcnow():
         credentialutil.load(config_path)
         oauth2api_inst = oauth2api()
         token = oauth2api_inst.get_application_token(environment, app_scopes)

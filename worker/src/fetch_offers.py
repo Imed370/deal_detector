@@ -1,23 +1,15 @@
 import requests 
 import json
-import os
-from datetime import datetime, timezone, time
+import os, time
 import redis
+from datetime import datetime, timezone
 from dotenv import load_dotenv
 from authorization import getToken
+from utilities import time_is_between
 import psycopg2
 from lib.oauthclient.model.model import environment
 from database_connection import get_connection, release_connection
 
-def time_is_between(begin_hour, end_hour):
-    check_time = datetime.now(timezone.utc).time()
-    begin_time = time(begin_hour, 0)
-    end_time = time(end_hour, 0)
-    if begin_time < end_time:
-        return check_time >= begin_time and check_time <= end_time
-    else:
-        return check_time >= begin_time or check_time <= end_time
-    
 
 def fetch_offers():
     if time_is_between(2,6):
@@ -30,12 +22,10 @@ def fetch_offers():
 
     conn = get_connection()
     cur = conn.cursor()
-    print("database connected",flush=True)
 
-    cur.execute("SELECT sp.name,st.term,sp.category_id,sp.condition_ids " \
+    cur.execute("SELECT sp.id,st.term,sp.category_id,sp.condition_ids " \
                 "FROM search_profiles sp INNER JOIN search_terms st "\
                 "ON sp.id = st.search_profile_id")
-    print("search profile query success",flush=True)
 
     headers = {
         "Authorization": f"Bearer {token}",
@@ -43,12 +33,11 @@ def fetch_offers():
         "X-EBAY-C-MARKETPLACE-ID": os.getenv("EBAY_MARKETPLACE_ID")
     }
 
-    item_list = []
     seen_ids = set()
 
     rows = cur.fetchmany(5)
     for row in rows:
-        sp_name = row[0]
+        sp_id = row[0]
         term = row[1]
         category_id = row[2]
         conditions = row[3]
@@ -86,8 +75,9 @@ def fetch_offers():
                     "title": item["title"],
                     "price": int(float(item["price"]["value"])*100),
                     "shipping": int(float(shipping_cost)*100),
-                    "search_profile": sp_name,
+                    "search_profile": sp_id,
                     "item_url": item["itemWebUrl"],
+                    "image_url": item["image"]["imageUrl"],
                     "condition":item["conditionId"],
                     "category_id":category_id,
                     "viable": False,
@@ -101,23 +91,36 @@ def fetch_offers():
                     }   
                 }
                 if ebayId not in seen_ids and listing["shipping"] >= 0:
-                    item_list.append(listing) 
                     batch.append(listing)
-                    seen_ids.add(ebayId)   
+                    seen_ids.add(ebayId)
+
+            for item in batch:
+                cur.execute("INSERT INTO offers (ebay_id, offer_status, title, price, shipping_cost, item_url, image_url, search_profile_id)" \
+                            "VALUES (%s,%s,%s,%s,%s,%s,%s,%s)" \
+                            "ON CONFLICT (ebay_id) DO NOTHING",
+                            (item["ebay_id"], "pending", item["title"], item["price"], item["shipping"], item["item_url"], item["image_url"], item["search_profile"])
+                )
+            conn.commit()
+            time.sleep(3)
             redis_instance.rpush("parsing_queue", json.dumps(batch))
             print("batch pushed to parsing queue",flush=True)
         else:
             print("Error:", response.status_code, response.text, flush=True)
+        
+        now = datetime.now(timezone.utc)
+        day_key = f"metrics:ebay_api_calls:daily:{now:%Y-%m-%d}"
+        month_key = f"metrics:ebay_api_calls:monthly:{now:%Y-%m}"
 
-    
+        pipe = redis_instance.pipeline()
+        pipe.incr(day_key, 1)
+        pipe.expire(day_key, 60 * 60 * 24 * 90, nx=True)
 
-    for item in item_list:
-        cur.execute("INSERT INTO offers (ebay_id, offer_status, title, price, shipping_cost, item_url)" \
-                    "VALUES (%s,%s,%s,%s,%s,%s)" \
-                    "ON CONFLICT (ebay_id) DO NOTHING",
-                    (item["ebay_id"], "pending", item["title"], item["price"], item["shipping"], item["item_url"])
-        )
-    conn.commit()
+        pipe.incr(month_key, 1)
+        pipe.expire(month_key, 60 * 60 * 24 * 730, nx=True)
+
+        pipe.set("last_fetch_timestamp", int(time.time()))
+
+        pipe.execute()
+
     release_connection(conn)
-    print("offers added to the database",flush=True)
         

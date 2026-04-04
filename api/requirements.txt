@@ -1,6 +1,11 @@
+aiofiles==25.1.0
 annotated-doc==0.0.4
 annotated-types==0.7.0
 anyio==4.12.1
+argon2-cffi==25.1.0
+argon2-cffi-bindings==25.1.0
+async-timeout==5.0.1
+cffi==2.0.0
 click==8.3.1
 colorama==0.4.6
 fastapi==0.135.1
@@ -8,9 +13,14 @@ greenlet==3.3.2
 h11==0.16.0
 idna==3.11
 psycopg2-binary==2.9.11
+pwdlib==0.3.0
+pycparser==3.0
 pydantic==2.12.5
 pydantic_core==2.41.5
+PyJWT==2.12.1
 python-dotenv==1.2.2
+python-multipart==0.0.22
+redis==7.4.0
 SQLAlchemy==2.0.48
 starlette==0.52.1
 typing-inspection==0.4.2

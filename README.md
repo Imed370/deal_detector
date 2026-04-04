@@ -3,7 +3,14 @@ An automatic tool for monitoring ebay offers based on user defined search profil
 <br>
 <br>
 
+# TODO
+- Item Viablity Check
+- Deal Detection
+- Android App
+- Add support for other item categories
+
 # Table of Contents
+- [Link to dashboard with example data](#live-view-of-dashboard-with-example-data)
 - [Architecture Diagram](#architecture-and-workflow)  
 - [Getting Started](#getting-started)
   - [Prerequisites](#prerequisites)
@@ -16,6 +23,8 @@ An automatic tool for monitoring ebay offers based on user defined search profil
 - [License](#license)
 <br>
 <br>
+
+# Live view of dashboard with example data
 
 # Architecture and Workflow
 ![image](images/deal_detection.png)
@@ -30,6 +39,7 @@ See deployment notes on how to deploy the project on a live system.
 - docker 
 - python
 - ebay developer account
+- npm
 
 ## Installation
 Create a .env file in the project root with these fields:
@@ -49,12 +59,13 @@ Create a .env file in the project root with these fields:
 - EBAY_MARKETPLACE_ID
 - REDIS_HOST=redis
 - REDIS_PORT
+- JWT_SECRET_KEY
 <br>
 <br>
 
 ### Commands to manage the docker containers (Open a command prompt in the project root)
 
-To build the containers for the first time:
+To build and start the containers:
 ```
 docker compose up
 ```
@@ -93,9 +104,15 @@ To export requirements list from pip (after activating)
 ```
 pip freeze > requirements.txt
 ```
-
+### React Setup
+Go to dashboard folder and run:
+```
+npm install 
+npm run dev
+```
 ### Open Api Configuration for Dashboard and Android App
 # Testing
+## Unit tests for python containers
 To run unit tests, go to the folder of a python component, and activate your virtual environment, then run:
 ```
 python -m unittest discover -s tests

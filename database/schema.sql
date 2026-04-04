@@ -1,3 +1,9 @@
+CREATE TABLE users
+(
+	username text PRIMARY KEY,
+	password_hash text NOT NULL
+);
+
 CREATE TABLE categories
 (
 	id int PRIMARY KEY,
@@ -34,7 +40,16 @@ CREATE TABLE item_data
 	FOREIGN KEY(item_condition_id) REFERENCES item_conditions(id) ON DELETE CASCADE
 );
 
-CREATE TYPE o_status AS ENUM ('pending','parsed','viable', 'not viable', 'price checked', 'old', 'ended', 'sold');
+CREATE TABLE search_profiles
+(
+	id serial PRIMARY KEY,
+	name text NOT NULL UNIQUE,
+	category_id int NOT NULL,
+	condition_ids text NOT NULL,
+	FOREIGN KEY(category_id) REFERENCES categories(id) ON DELETE CASCADE
+);
+
+CREATE TYPE o_status AS ENUM ('pending', 'not viable', 'price checked', 'old', 'ended', 'sold');
 CREATE TABLE offers
 (
 	ebay_id text PRIMARY KEY,
@@ -45,17 +60,13 @@ CREATE TABLE offers
 	price int NOT NULL,
 	shipping_cost int NOT NULL,
 	item_url text NOT NULL,
+	image_url text,
+	search_profile_id int,
+	favorite boolean NOT NULL DEFAULT FALSE,
+	not_interested boolean NOT NULL DEFAULT FALSE,
 	created_at timestamp DEFAULT NOW(),
-	FOREIGN KEY(item_condition_id) REFERENCES item_conditions(id) ON DELETE SET NULL
-);
-
-CREATE TABLE search_profiles
-(
-	id serial PRIMARY KEY,
-	name text NOT NULL,
-	category_id int NOT NULL,
-	condition_ids text NOT NULL,
-	FOREIGN KEY(category_id) REFERENCES categories(id) ON DELETE CASCADE
+	FOREIGN KEY(item_condition_id) REFERENCES item_conditions(id) ON DELETE SET NULL,
+	FOREIGN KEY(search_profile_id) REFERENCES search_profiles(id) ON DELETE SET NULL
 );
 
 CREATE TABLE search_terms
@@ -71,20 +82,17 @@ CREATE TABLE detected_deals
 (
 	offer_id text PRIMARY KEY,
 	bought boolean NOT NULL,
-	avg_price int NOT NULL,
-	median_price int NOT NULL,
-	p25_price int NOT NULL,
-	p75_price int NOT NULL,
-	sample_size int NOT NULL,
+	search_profile_id int,
 	detected_at timestamp NOT NULL,
+	FOREIGN KEY(search_profile_id) REFERENCES search_profiles(id) ON DELETE SET NULL,
 	FOREIGN KEY(offer_id) REFERENCES offers(ebay_id) ON DELETE CASCADE
 );
 
 CREATE FUNCTION limit_search_profiles()
 RETURNS TRIGGER AS $$
 BEGIN
-    IF (SELECT COUNT(*) FROM search_profiles) >= 5 THEN
-        RAISE EXCEPTION 'There can only be 3 search profiles';
+    IF (SELECT COUNT(*) FROM search_profiles) >= 4 THEN
+        RAISE EXCEPTION 'There can only be 4 search profiles';
     END IF;
     RETURN NEW;
 END;

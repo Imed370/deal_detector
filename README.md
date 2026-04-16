@@ -25,6 +25,9 @@ An automatic tool for monitoring ebay offers based on user defined search profil
 <br>
 
 # Live view of dashboard with example data
+[Link](https://deal-detector-one.vercel.app)
+<br>
+<br>
 
 # Architecture and Workflow
 ![image](images/deal_detection.png)
